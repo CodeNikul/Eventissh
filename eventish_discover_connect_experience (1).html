@@ -1,0 +1,2852 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eventissh — Discover. Connect. Experience. | Gurgaon &amp; Delhi NCR</title>
+  <meta name="description" content="eventissh is an experience-led lifestyle and community brand based in Gurgaon, India. Discover curated experiences, meet new people, and step outside your routine." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Editorial Headings) & Inter (Clean UI/Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Razorpay Checkout SDK (for live merchant key processing) -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#3E73B4',
+              blueDark: '#2E5A91',
+              ink: '#1E3A5F',
+              yellow: '#FBF08B',
+              yellowSoft: '#FEF9C3',
+              yellowDeep: '#F5E452',
+              canvas: '#FAF9F6',
+              charcoal: '#1A1D23',
+              slate: '#4B5563',
+              border: '#E5E7EB',
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          borderRadius: {
+            'card': '24px',
+            'card-lg': '28px',
+          },
+          boxShadow: {
+            'editorial': '0 10px 35px -10px rgba(30, 58, 95, 0.08)',
+            'editorial-hover': '0 20px 45px -12px rgba(62, 115, 180, 0.16)',
+            'pill': '0 6px 20px -4px rgba(62, 115, 180, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1A1D23;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Subtle Editorial Grain / Paper Feel */
+    .bg-paper {
+      background-color: #FAF9F6;
+      background-image: radial-gradient(rgba(62, 115, 180, 0.05) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    /* Smooth Page Transition */
+    .page-enter {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Gentle Float Animation for Editorial Stickers */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    .animate-float {
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: gentleFloat 6s ease-in-out 1.5s infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3E73B4;
+    }
+
+    /* Hide scrollbar for horizontal chip strip on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-yellow selection:text-brand-ink">
+
+  <!-- ===================================================================== -->
+  <!-- TOP STICKY GLASSMORPHIC NAVIGATION BAR                                -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-[#FAF9F6]/85 backdrop-blur-md border-b border-brand-border transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Bespoke eventissh Logo Mark + Wordmark -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none text-left" aria-label="eventissh Home">
+          <div class="w-11 h-11 rounded-2xl bg-brand-blue flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-300 overflow-hidden relative">
+            <!-- Exact Brand Mark: Steel Blue (#3E73B4) + Butter Yellow (#FBF08B) 'e.' with hand-drawn ribbon bow -->
+            <svg viewBox="0 0 120 120" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="eventissh ribbon e logo">
+              <!-- Hand-drawn Butter Yellow Ribbon Bow -->
+              <path d="M58 23C47 11 30 12 31 23C32 32 49 27 58 23Z" stroke="#FBF08B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M62 23C73 9 91 10 90 22C89 31 71 27 62 23Z" stroke="#FBF08B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Bow Center Knot -->
+              <circle cx="60" cy="23" r="3.8" fill="#FBF08B"/>
+              <!-- Left & Right Ribbon Tails -->
+              <path d="M57 25C43 27 24 34 15 47" stroke="#FBF08B" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M63 25C77 28 93 33 103 44" stroke="#FBF08B" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- Bold Humanist Lowercase 'e' -->
+              <path d="M76 74.5H41.5C42.5 85 50 91.5 60.5 91.5C68 91.5 73.5 88.5 77.5 84L84.5 91.5C78.5 98.5 69.5 102.5 59.5 102.5C40.5 102.5 28 89 28 70.5C28 52 40.5 39 58.5 39C76.5 39 87.5 51.5 87.5 69C87.5 71 87.3 73 87 74.5H76ZM42 64.5H74.5C73.5 55.5 67.5 49.5 58.5 49.5C49.5 49.5 43.5 55.5 42 64.5Z" fill="#FBF08B"/>
+              <!-- Signature Period Dot -->
+              <circle cx="99" cy="93.5" r="8.5" fill="#FBF08B"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-xl tracking-tight text-brand-ink leading-none">eventissh</span>
+            <span class="text-[10px] font-medium tracking-[0.16em] text-brand-slate uppercase mt-1">Discover • Connect • Experience</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1 bg-white/80 border border-brand-border px-2 py-1.5 rounded-full shadow-xs" aria-label="Main Navigation">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all">Home</button>
+          <button data-nav="explore" onclick="navigateTo('explore')" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all">Explore</button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all">About</button>
+          <button data-nav="community" onclick="navigateTo('community')" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all">Community</button>
+          <button data-nav="collaborate" onclick="navigateTo('collaborate')" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all">Collaborate</button>
+          <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all">Contact</button>
+        </nav>
+
+        <!-- Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('explore')" class="hidden sm:inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-blueDark text-white font-display font-semibold text-sm px-5 py-2.5 rounded-full shadow-pill transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+            <span>Explore Experiences</span>
+            <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-2xl bg-white border border-brand-border text-brand-ink hover:bg-brand-yellowSoft transition-colors" aria-label="Toggle Menu" aria-expanded="false">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Drawer Menu -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-b border-brand-border px-4 pt-3 pb-6 space-y-2 shadow-editorial">
+      <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl text-base font-display font-semibold transition-colors">Home</button>
+      <button data-nav="explore" onclick="navigateTo('explore'); toggleMobileMenu(false)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl text-base font-display font-semibold transition-colors">Explore</button>
+      <button data-nav="about" onclick="navigateTo('about'); toggleMobileMenu(false)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl text-base font-display font-semibold transition-colors">About</button>
+      <button data-nav="community" onclick="navigateTo('community'); toggleMobileMenu(false)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl text-base font-display font-semibold transition-colors">Community</button>
+      <button data-nav="collaborate" onclick="navigateTo('collaborate'); toggleMobileMenu(false)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl text-base font-display font-semibold transition-colors">Collaborate</button>
+      <button data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu(false)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl text-base font-display font-semibold transition-colors">Contact</button>
+      <div class="pt-3">
+        <button onclick="navigateTo('explore'); toggleMobileMenu(false)" class="w-full flex items-center justify-center gap-2 bg-brand-blue text-white font-display font-bold text-base py-3.5 rounded-full shadow-pill">
+          <span>Explore Experiences</span>
+          <span class="text-brand-yellow">→</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- DYNAMIC SPA MAIN CONTENT CONTAINER                                    -->
+  <!-- ===================================================================== -->
+  <main id="app-root" class="flex-grow">
+    <!-- Rendered dynamically by JavaScript router -->
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- EDITORIAL LIFESTYLE FOOTER                                            -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-brand-border mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-brand-border">
+
+        <!-- Brand Story Column -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-brand-blue flex items-center justify-center shadow-sm">
+              <svg viewBox="0 0 120 120" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M58 23C47 11 30 12 31 23C32 32 49 27 58 23Z" stroke="#FBF08B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M62 23C73 9 91 10 90 22C89 31 71 27 62 23Z" stroke="#FBF08B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="60" cy="23" r="3.8" fill="#FBF08B"/>
+                <path d="M57 25C43 27 24 34 15 47" stroke="#FBF08B" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M63 25C77 28 93 33 103 44" stroke="#FBF08B" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M76 74.5H41.5C42.5 85 50 91.5 60.5 91.5C68 91.5 73.5 88.5 77.5 84L84.5 91.5C78.5 98.5 69.5 102.5 59.5 102.5C40.5 102.5 28 89 28 70.5C28 52 40.5 39 58.5 39C76.5 39 87.5 51.5 87.5 69C87.5 71 87.3 73 87 74.5H76ZM42 64.5H74.5C73.5 55.5 67.5 49.5 58.5 49.5C49.5 49.5 43.5 55.5 42 64.5Z" fill="#FBF08B"/>
+                <circle cx="99" cy="93.5" r="8.5" fill="#FBF08B"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-xl text-brand-ink">eventissh</span>
+              <p class="text-xs font-semibold text-brand-blue tracking-wide">Discover. Connect. Experience.</p>
+            </div>
+          </div>
+
+          <p class="text-brand-slate text-sm leading-relaxed max-w-md">
+            An experience-led lifestyle and community brand rooted in Gurgaon &amp; Delhi NCR. We curate intentional spaces for 18–30s to explore interests, create with their hands, and meet remarkable people beyond their everyday routines.
+          </p>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-brand-canvas border border-brand-border text-xs font-medium text-brand-ink">
+            <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
+            <span>Based in Gurgaon, Haryana • Serving Delhi NCR</span>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-brand-ink">Platform</h4>
+          <ul class="space-y-2.5 text-sm text-brand-slate">
+            <li><button onclick="navigateTo('home')" class="hover:text-brand-blue transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('explore')" class="hover:text-brand-blue transition-colors">Explore Experiences</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-brand-blue transition-colors">About eventissh</button></li>
+            <li><button onclick="navigateTo('community')" class="hover:text-brand-blue transition-colors">Our Community</button></li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-brand-ink">Pillars</h4>
+          <ul class="space-y-2.5 text-sm text-brand-slate">
+            <li><button onclick="navigateToExploreCategory('Explore')" class="hover:text-brand-blue transition-colors">Explore &amp; Outdoors</button></li>
+            <li><button onclick="navigateToExploreCategory('Create')" class="hover:text-brand-blue transition-colors">Create &amp; Craft</button></li>
+            <li><button onclick="navigateToExploreCategory('Connect')" class="hover:text-brand-blue transition-colors">Connect &amp; Mixers</button></li>
+            <li><button onclick="navigateToExploreCategory('Discover')" class="hover:text-brand-blue transition-colors">Discover &amp; Self</button></li>
+          </ul>
+        </div>
+
+        <!-- Connect & Collaborate -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-brand-ink">Connect</h4>
+          <ul class="space-y-2.5 text-sm text-brand-slate">
+            <li><button onclick="navigateTo('collaborate')" class="hover:text-brand-blue transition-colors">Collaborate With Us</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-brand-blue transition-colors">Contact &amp; FAQs</button></li>
+            <li><a href="mailto:weare.eventissh@gmail.com" class="hover:text-brand-blue transition-colors">weare.eventissh@gmail.com</a></li>
+          </ul>
+          <div class="pt-2 flex items-center gap-2.5">
+            <a href="https://www.instagram.com/eventissh?dmpr=MXVkZXhrYWNpNGE2MA%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-brand-canvas hover:bg-brand-yellowSoft border border-brand-border text-xs font-semibold text-brand-ink transition-colors">
+              <svg class="w-4 h-4 text-brand-blue" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.youtube.com/channel/UCdz8aEQe0_qepgvS_-ZSg8Q" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-brand-canvas hover:bg-brand-yellowSoft border border-brand-border text-xs font-semibold text-brand-ink transition-colors">
+              <svg class="w-4 h-4 text-brand-blue" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-slate">
+        <p>© 2026 eventissh Experiences &amp; Community. Crafted in Gurgaon, India.</p>
+        <p class="font-medium text-brand-ink">Made for curious minds aged 18–30 across Delhi NCR.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- NON-BLOCKING CUSTOM TOAST NOTIFICATION SYSTEM (NO alert() USED)       -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION STATE, DATA & SPA ROUTER LOGIC                            -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 0. CENTRALIZED IMAGE MAP (i1.jpeg through i22.jpeg)
+    // Matched to local .jpeg files in your folder; i17 is set to placeholder
+    // fallback until an i17 file is added.
+    // -----------------------------------------------------------------------
+    const IMAGES = {
+      i1:  'i1.jpeg',  // Hero Section — Primary Tall Editorial Photo
+      i2:  'i2.jpeg',  // Hero Section — Top-Right Square Collage Photo
+      i3:  'i3.jpeg',  // Hero Section — Bottom-Right Landscape Collage Photo
+      i4:  'i4.jpeg',  // Homepage Category Pillar 01 — EXPLORE
+      i5:  'i5.jpeg',  // Homepage Category Pillar 02 — CREATE
+      i6:  'i6.jpeg',  // Homepage Category Pillar 03 — CONNECT
+      i7:  'i7.jpeg',  // Homepage Category Pillar 04 — DISCOVER
+      i8:  'i8.jpeg',  // Experience 01 — Sunday Clay & Pour-Over Club
+      i9:  'i9.jpeg',  // Experience 02 — The CyberHub & Aravalli Clue Trail
+      i10: 'i10.jpeg', // Experience 03 — Analog Nights: Strategy Boards & Vinyl
+      i11: 'i11.jpeg', // Experience 04 — Unscripted: Values, Blindfolds & Curiosity
+      i12: 'i12.jpeg', // Experience 05 — Botanical Block-Print & Tote Jam
+      i13: 'i13.jpeg', // Experience 06 — Aravalli Golden Hour Sketch & Chai Walk
+      i14: 'i14.jpeg', // Homepage Community Section — Founding Season Moodboard 01
+      i15: 'i15.jpeg', // Homepage Community Section — Behind The Scenes Moodboard 02
+      i16: 'i16.jpeg', // About Page — Editorial Story Collage Hero Photo
+      i17: getSlotFallbackUrl('i17', 'Photo Gallery Slot'), // Placeholder fallback (i17.jpeg not in folder)
+      i18: 'i18.jpeg', // Community Page — Previous Experiences Archive Slot 02 (Videos/Reels)
+      i19: 'i19.jpeg', // Community Page — Behind The Scenes 01 (Scouting NCR Spaces)
+      i20: 'i20.jpeg', // Community Page — Behind The Scenes 02 (Designing Tactile Kits)
+      i21: 'i21.jpeg', // Community Page — Behind The Scenes 03 (Table Hosting & Flow)
+      i22: 'i22.jpeg'  // Collaborate Page — Partnerships & Co-Creation Showcase
+    };
+
+    // Helper to build a graceful editorial fallback showing the exact slot ID (i1..i22)
+    // whenever the corresponding local image file has not been added to the folder yet.
+    function getSlotFallbackUrl(slotKey, label) {
+      const cleanLabel = encodeURIComponent(`${slotKey.toUpperCase()} • ${label}`);
+      return `https://placehold.co/1200x800/3E73B4/FBF08B?text=${cleanLabel}`;
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. CURATED EXPERIENCES DATASET (Gurgaon & Delhi NCR)
+    // Note: `availableSeats` is ONLY set when live inventory is configured.
+    // On items where `availableSeats` is null, no fake seat count is displayed.
+    // -----------------------------------------------------------------------
+    const EXPERIENCES = [
+      {
+        id: 'sunday-clay-coffee-club',
+        title: 'Sunday Clay & Pour-Over Club',
+        category: 'Create',
+        featured: true,
+        tagline: 'Hand-build ceramic mugs while sipping single-origin pour-over coffee.',
+        description: 'Step away from your laptop screen and get your hands into speckled stoneware clay. Hosted in a sunlit courtyard café near Galleria Market, Gurgaon, this slow-paced pottery & coffee morning pairs beginner-friendly hand-building techniques with guided tasting notes and relaxed conversation prompts.',
+        date: 'Sat, Dec 19, 2026',
+        dateFilter: 'This Weekend',
+        time: '11:00 AM – 1:30 PM',
+        venue: 'The Courtyard Roastery, DLF Phase 4',
+        location: 'Galleria Market, Gurgaon',
+        region: 'Gurgaon',
+        price: 1299,
+        priceBand: '800-1499',
+        availableSeats: 6, // Configured live inventory
+        ageEligibility: '18 – 30 Years',
+        organizer: 'Curated by eventissh Gurgaon Studio Team',
+        imageSlot: 'i8',
+        image: IMAGES.i8,
+        fallbackImage: getSlotFallbackUrl('i8', 'Sunday Clay & Pour-Over Club'),
+        whatsIncluded: [
+          '1 kg speckled stoneware clay + pottery sculpting toolkit',
+          'Kiln firing & clear food-safe glazing (ready for pickup in 10 days)',
+          '1 specialty pour-over coffee or artisanal iced matcha',
+          'eventissh Icebreaker Prompt Cards & Polaroid keepsake'
+        ],
+        instructions: [
+          'Arrive 10 minutes early to grab your apron and welcome brew.',
+          'No prior pottery experience needed—solo attendees make up 70% of our table.',
+          'Wear comfortable clothes you do not mind getting a little dusty.'
+        ],
+        ticketTypes: [
+          { id: 'eb', name: 'Early Bird Solo Pass', price: 1299, note: 'Includes clay, firing & 1 beverage' },
+          { id: 'std', name: 'Standard Solo Pass', price: 1499, note: 'Includes clay, firing & 1 beverage' },
+          { id: 'duo', name: 'Bring-a-Friend Duo Pass (2 Pax)', price: 2499, note: '2 seats + 2 beverages + priority table' }
+        ]
+      },
+      {
+        id: 'cyberhub-twilight-mystery-hunt',
+        title: 'The CyberHub & Aravalli Clue Trail',
+        category: 'Explore',
+        featured: true,
+        tagline: 'A fast-paced urban treasure hunt & storytelling walk across Gurgaon.',
+        description: 'Think you know Gurgaon? Think again. Teams of 4 are matched by vibe and dispatched with sealed butter-yellow clue envelopes, physical cipher locks, and local café checkpoints across DLF CyberHub and the neighboring green trail. Solve riddles, unlock hidden checkpoints, and wrap up with sunset mocktails.',
+        date: 'Sun, Dec 20, 2026',
+        dateFilter: 'This Weekend',
+        time: '4:00 PM – 7:00 PM',
+        venue: 'Amphitheatre Plaza, DLF CyberHub',
+        location: 'CyberHub, Gurgaon',
+        region: 'Gurgaon',
+        price: 749,
+        priceBand: 'under-799',
+        availableSeats: 9, // Configured live inventory
+        ageEligibility: '18 – 30 Years',
+        organizer: 'Curated by eventissh Exploration Crew',
+        imageSlot: 'i9',
+        image: IMAGES.i9,
+        fallbackImage: getSlotFallbackUrl('i9', 'CyberHub Clue Trail'),
+        whatsIncluded: [
+          'Custom eventissh Detective Kit, map & brass compass',
+          'Curated team matching (come solo or with a friend)',
+          '2 checkpoint refreshment stops along the route',
+          'Winner hampers from local NCR lifestyle partners'
+        ],
+        instructions: [
+          'Wear comfortable walking sneakers—expect ~3.5 km of playful exploration.',
+          'Ensure your phone is charged to at least 70% for photo clues.',
+          'Reporting starts at 3:45 PM sharp at the Amphitheatre steps.'
+        ],
+        ticketTypes: [
+          { id: 'solo', name: 'Solo Explorer Entry', price: 749, note: 'We match you into a balanced 4-person squad' },
+          { id: 'duo', name: 'Partner Pair Entry (2 Pax)', price: 1399, note: 'Guaranteed placement in the same squad' }
+        ]
+      },
+      {
+        id: 'analog-boardgames-vinyl-mixer',
+        title: 'Analog Nights: Strategy Boards & Vinyl',
+        category: 'Connect',
+        featured: false,
+        tagline: 'Zero small-talk social mixer fueled by tabletop games & indie vinyl records.',
+        description: 'Skip the loud nightclub where nobody can hear each other. At Analog Nights on Golf Course Road, we set up curated tables of modern party & strategy board games (Codenames, Wavelength, Azul, Dixit) with dedicated Game Hosts who teach every rule in 3 minutes—while an indie vinyl set spins in the background.',
+        date: 'Fri, Dec 25, 2026',
+        dateFilter: 'Next Week',
+        time: '7:00 PM – 10:00 PM',
+        venue: 'Studio 54 Loft, Sector 54',
+        location: 'Golf Course Road, Gurgaon',
+        region: 'Gurgaon',
+        price: 699,
+        priceBand: 'under-799',
+        availableSeats: null, // Inventory not configured -> intentionally omitted in UI
+        ageEligibility: '20 – 30 Years',
+        organizer: 'Curated by eventissh Community Hosts',
+        imageSlot: 'i10',
+        image: IMAGES.i10,
+        fallbackImage: getSlotFallbackUrl('i10', 'Analog Boardgame Mixer'),
+        whatsIncluded: [
+          'Access to 15+ curated modern tabletop & social deduction games',
+          'Dedicated table hosts so no one ever feels left out',
+          '1 artisanal mocktail + shared sourdough flatbread platter',
+          'Table rotation rounds to help you meet 12+ new people effortlessly'
+        ],
+        instructions: [
+          'Zero prior board game knowledge required—we teach everything live.',
+          'Phones stay in pockets during active game rounds for maximum presence.'
+        ],
+        ticketTypes: [
+          { id: 'solo', name: 'Social Mixer Solo Ticket', price: 699, note: 'Includes game access + 1 drink + bites' },
+          { id: 'duo', name: 'Duo Social Pass (2 Pax)', price: 1299, note: 'Entry for two + 2 drinks + bites' }
+        ]
+      },
+      {
+        id: 'dhan-mill-unscripted-self-salon',
+        title: 'Unscripted: Values, Blindfolds & Curiosity',
+        category: 'Discover',
+        featured: true,
+        tagline: 'A guided psychological card salon & personality discovery evening.',
+        description: 'What do you actually care about when job titles and LinkedIn bios are off the table? Hosted inside an intimate design loft at The Dhan Mill, Chattarpur, Unscripted blends structured 36-question card prompts, personality archetype mapping, and reflective journaling into an unforgettable Friday evening.',
+        date: 'Sat, Dec 26, 2026',
+        dateFilter: 'Next Week',
+        time: '5:30 PM – 8:00 PM',
+        venue: 'The Glasshouse Loft, The Dhan Mill',
+        location: 'Chattarpur, South Delhi',
+        region: 'South Delhi',
+        price: 999,
+        priceBand: '800-1499',
+        availableSeats: null, // Inventory not configured -> intentionally omitted in UI
+        ageEligibility: '21 – 30 Years',
+        organizer: 'Curated by eventissh Discovery Lab',
+        imageSlot: 'i11',
+        image: IMAGES.i11,
+        fallbackImage: getSlotFallbackUrl('i11', 'Unscripted Discovery Salon'),
+        whatsIncluded: [
+          'Custom eventissh Pocket Reflection Workbook & brass pen',
+          'Facilitated 3-round conversational card experience',
+          'Artisanal hibiscus iced tea & warm cinnamon bakes',
+          'Sealed "Letter to Future Self" posted back to you in 6 months'
+        ],
+        instructions: [
+          'Come with an open mind and a willingness to listen deeply.',
+          'Strictly limited to an intimate circle for psychological comfort.'
+        ],
+        ticketTypes: [
+          { id: 'std', name: 'Salon Seat Pass', price: 999, note: 'Includes workbook, refreshments & future-self letter' }
+        ]
+      },
+      {
+        id: 'canvas-tote-blockprint-jam',
+        title: 'Botanical Block-Print & Tote Jam',
+        category: 'Create',
+        featured: false,
+        tagline: 'Carve custom linocut stamps and print your own heavyweight canvas tote.',
+        description: 'Spend a breezy Saturday afternoon in Hauz Khas Village learning hand-carved linocut & wooden block printing. Design your own graphic motifs, mix cobalt blue and butter-yellow fabric inks, and walk away with a heavyweight organic cotton tote bag and set of postcards you printed yourself.',
+        date: 'Sun, Jan 3, 2027',
+        dateFilter: 'This Month',
+        time: '2:00 PM – 4:30 PM',
+        venue: 'Terrace Studio 14, Hauz Khas Village',
+        location: 'Hauz Khas, South Delhi',
+        region: 'South Delhi',
+        price: 1149,
+        priceBand: '800-1499',
+        availableSeats: null, // Inventory not configured
+        ageEligibility: '18 – 30 Years',
+        organizer: 'Curated by eventissh Craft Collective',
+        imageSlot: 'i12',
+        image: IMAGES.i12,
+        fallbackImage: getSlotFallbackUrl('i12', 'Botanical Block-Print Jam'),
+        whatsIncluded: [
+          'Heavyweight 320 GSM organic cotton tote bag + 3 cotton art cards',
+          'Linocut carving tools, rubber blocks & archival fabric inks',
+          'Step-by-step mentorship from a Delhi printmaker',
+          'Freshly brewed cold brew & savory tartlets'
+        ],
+        instructions: [
+          'All tools and aprons are provided at your workstation.',
+          'Bring along any simple doodle ideas you would love to turn into a stamp.'
+        ],
+        ticketTypes: [
+          { id: 'std', name: 'Maker Pass', price: 1149, note: 'All printmaking materials + tote + refreshments' }
+        ]
+      },
+      {
+        id: 'aravalli-sunrise-sketch-walk',
+        title: 'Aravalli Golden Hour Sketch & Chai Walk',
+        category: 'Explore',
+        featured: false,
+        tagline: 'A slow morning ridge trail walk, field sketching & kulhad chai circle.',
+        description: 'Trade Sunday morning snoozing for crisp winter air along the Gurgaon Aravalli Biodiversity Trail. Led by an urban naturalist and illustrator, we take a gentle 2.5 km walk spotting native winter birds, pause at a scenic ridge clearing for 25 minutes of guided observational sketching, and share hot ginger kulhad chai.',
+        date: 'Sun, Jan 10, 2027',
+        dateFilter: 'This Month',
+        time: '7:30 AM – 10:00 AM',
+        venue: 'Gate 2 Trailhead, Aravalli Biodiversity Park',
+        location: 'Guru Dronacharya / MG Road, Gurgaon',
+        region: 'Gurgaon',
+        price: 599,
+        priceBand: 'under-799',
+        availableSeats: null, // Inventory not configured
+        ageEligibility: '18 – 30 Years',
+        organizer: 'Curated by eventissh Outdoors',
+        imageSlot: 'i13',
+        image: IMAGES.i13,
+        fallbackImage: getSlotFallbackUrl('i13', 'Aravalli Sunrise Sketch Walk'),
+        whatsIncluded: [
+          'Pocket A6 watercolor sketchbook & fine-liner pen to keep',
+          'Guided naturalist & sketching prompts (zero art skill needed)',
+          'Hot masala kulhad chai & fresh multigrain banana bread'
+        ],
+        instructions: [
+          'Wear warm layers and comfortable walking shoes.',
+          'Meet at Gate 2 parking plaza 10 minutes before start.'
+        ],
+        ticketTypes: [
+          { id: 'std', name: 'Morning Trail Pass', price: 599, note: 'Includes sketchbook kit + chai + guided walk' }
+        ]
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. GLOBAL APPLICATION STATE
+    // -----------------------------------------------------------------------
+    const state = {
+      currentPage: 'home', // 'home' | 'explore' | 'event-detail' | 'about' | 'community' | 'collaborate' | 'contact'
+      selectedEventId: null,
+      filters: {
+        search: '',
+        category: 'All',
+        location: 'All NCR',
+        date: 'All Dates',
+        price: 'All Prices'
+      },
+      booking: {
+        step: 1, // 1: Ticket Type, 2: Quantity, 3: Participant Details, 4: Review, 5: Payment, 6: Confirmation
+        ticketTypeId: null,
+        quantity: 1,
+        participant: {
+          fullName: '',
+          email: '',
+          phone: '',
+          age: '',
+          vibeNote: ''
+        },
+        razorpayKeyId: localStorage.getItem('eventissh_rzp_key') || '',
+        confirmedBooking: null
+      },
+      communityStories: [], // User-submitted genuine stories (starts empty—zero fake testimonials)
+      faqOpenIndex: 0
+    };
+
+    // -----------------------------------------------------------------------
+    // 3. HELPER UTILITIES
+    // -----------------------------------------------------------------------
+    function showToast(title, message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const accentClasses = type === 'success'
+        ? 'border-brand-blue bg-white text-brand-ink'
+        : type === 'warning'
+        ? 'border-amber-400 bg-brand-yellowSoft text-brand-ink'
+        : 'border-brand-border bg-white text-brand-ink';
+
+      toast.className = `pointer-events-auto p-4 rounded-2xl border-2 shadow-editorial transition-all duration-300 transform translate-y-2 opacity-0 ${accentClasses}`;
+      toast.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="font-display font-bold text-sm text-brand-ink">${escapeHtml(title)}</p>
+            <p class="text-xs text-brand-slate mt-0.5 leading-relaxed">${escapeHtml(message)}</p>
+          </div>
+          <button onclick="this.parentElement.parentElement.remove()" class="text-brand-slate hover:text-brand-ink text-xs font-bold px-1.5 py-0.5 rounded-lg">✕</button>
+        </div>
+      `;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        if (toast.parentElement) {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }
+      }, 4800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatINR(amount) {
+      return '₹' + Number(amount).toLocaleString('en-IN');
+    }
+
+    function copyTextToClipboard(text, label = 'Copied') {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(label, `"${text}" copied to your clipboard.`, 'success');
+      } catch (e) {
+        showToast('Copy Ready', text, 'info');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. NAVIGATION & ROUTING
+    // -----------------------------------------------------------------------
+    function navigateTo(page, options = {}) {
+      state.currentPage = page;
+      if (options.eventId) {
+        state.selectedEventId = options.eventId;
+        const ev = EXPERIENCES.find(e => e.id === options.eventId);
+        state.booking.step = 1;
+        state.booking.quantity = 1;
+        state.booking.ticketTypeId = ev && ev.ticketTypes[0] ? ev.ticketTypes[0].id : null;
+        state.booking.confirmedBooking = null;
+      }
+      updateActiveNavLinks();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateToExploreCategory(category) {
+      state.filters.category = category;
+      navigateTo('explore');
+    }
+
+    function openEventDetails(eventId) {
+      navigateTo('event-detail', { eventId });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-menu-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const btn = document.getElementById('mobile-menu-btn');
+
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      if (shouldOpen) {
+        drawer.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        drawer.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function updateActiveNavLinks() {
+      const activeKey = state.currentPage === 'event-detail' ? 'explore' : state.currentPage;
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === activeKey) {
+          btn.classList.add('bg-brand-blue', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-brand-slate', 'hover:text-brand-ink', 'hover:bg-brand-canvas');
+        } else {
+          btn.classList.remove('bg-brand-blue', 'text-white', 'shadow-xs');
+          btn.classList.add('text-brand-slate', 'hover:text-brand-ink', 'hover:bg-brand-canvas');
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        if (btn.dataset.nav === activeKey) {
+          btn.classList.add('bg-brand-yellowSoft', 'text-brand-ink');
+          btn.classList.remove('text-brand-slate');
+        } else {
+          btn.classList.remove('bg-brand-yellowSoft', 'text-brand-ink');
+          btn.classList.add('text-brand-slate');
+        }
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. BESPOKE SVG DOODLES & BRAND COMPONENTS
+    // -----------------------------------------------------------------------
+    function getRibbonDoodleSVG(className = 'w-16 h-10') {
+      return `
+        <svg viewBox="0 0 120 60" class="${className}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M58 26C44 10 22 12 24 26C26 38 47 31 58 26Z" stroke="#FBF08B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M62 26C76 8 99 10 97 25C95 37 73 31 62 26Z" stroke="#FBF08B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="60" cy="26" r="4.2" fill="#FBF08B"/>
+          <path d="M56 29C40 32 18 41 8 55" stroke="#FBF08B" stroke-width="5" stroke-linecap="round"/>
+          <path d="M64 29C80 33 99 40 112 52" stroke="#FBF08B" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function getCategoryBadgeClasses(category) {
+      switch (category) {
+        case 'Explore': return 'bg-brand-blue/10 text-brand-blue border-brand-blue/20';
+        case 'Create': return 'bg-brand-yellowSoft text-brand-ink border-amber-300/60';
+        case 'Connect': return 'bg-sky-50 text-brand-ink border-sky-200';
+        case 'Discover': return 'bg-slate-100 text-brand-ink border-slate-200';
+        default: return 'bg-brand-canvas text-brand-ink border-brand-border';
+      }
+    }
+
+    function renderExperienceCard(exp) {
+      const hasSeats = typeof exp.availableSeats === 'number' && exp.availableSeats > 0;
+      return `
+        <article class="group bg-white rounded-card border border-brand-border overflow-hidden shadow-editorial hover:shadow-editorial-hover transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+          <div>
+            <!-- Photograph Header (${exp.imageSlot}) -->
+            <div class="relative aspect-[16/10] overflow-hidden bg-brand-canvas">
+              <img
+                src="${exp.image}"
+                onerror="this.onerror=null;this.src='${exp.fallbackImage}';"
+                alt="${escapeHtml(exp.title)}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                <span class="px-3.5 py-1 rounded-full text-xs font-display font-bold tracking-wide bg-white/95 backdrop-blur-xs text-brand-ink border border-brand-border shadow-xs">
+                  ${escapeHtml(exp.category)}
+                </span>
+              </div>
+              ${hasSeats ? `
+                <div class="absolute bottom-3.5 right-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-yellow text-brand-ink shadow-xs border border-amber-300/60">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-blue animate-pulse"></span>
+                    ${exp.availableSeats} spots left
+                  </span>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs font-semibold text-brand-blue mb-2">
+                <span>${escapeHtml(exp.date)}</span>
+                <span class="text-slate-300">•</span>
+                <span class="text-brand-slate font-medium">${escapeHtml(exp.time)}</span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-brand-ink group-hover:text-brand-blue transition-colors leading-snug">
+                ${escapeHtml(exp.title)}
+              </h3>
+
+              <p class="text-brand-slate text-sm mt-2 line-clamp-2 leading-relaxed">
+                ${escapeHtml(exp.tagline)}
+              </p>
+
+              <!-- Venue & Location -->
+              <div class="mt-4 pt-4 border-t border-brand-border/80 space-y-1.5 text-xs text-brand-slate">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-brand-blue shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                  </svg>
+                  <span class="font-medium text-brand-ink truncate">${escapeHtml(exp.venue)}</span>
+                </div>
+                <div class="pl-6 text-brand-slate">${escapeHtml(exp.location)}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer -->
+          <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-brand-slate font-medium block">Starting at</span>
+              <span class="font-display font-extrabold text-lg text-brand-ink">${formatINR(exp.price)}</span>
+            </div>
+            <button
+              onclick="openEventDetails('${exp.id}')"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-canvas hover:bg-brand-blue text-brand-ink hover:text-white border border-brand-border hover:border-brand-blue font-display font-semibold text-sm transition-all duration-200 cursor-pointer"
+            >
+              <span>View Details</span>
+              <span>→</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. PAGE 1: HOMEPAGE
+    // -----------------------------------------------------------------------
+    function renderHomePage() {
+      const categories = [
+        {
+          name: 'EXPLORE',
+          filterKey: 'Explore',
+          desc: 'Adventure activities, city exploration, outdoor experiences and treasure hunts.',
+          imageSlot: 'i4',
+          image: IMAGES.i4,
+          fallback: getSlotFallbackUrl('i4', 'EXPLORE'),
+          accent: 'bg-brand-blue text-white'
+        },
+        {
+          name: 'CREATE',
+          filterKey: 'Create',
+          desc: 'Painting sessions, DIY workshops, creative challenges and artistic experiences.',
+          imageSlot: 'i5',
+          image: IMAGES.i5,
+          fallback: getSlotFallbackUrl('i5', 'CREATE'),
+          accent: 'bg-brand-yellow text-brand-ink'
+        },
+        {
+          name: 'CONNECT',
+          filterKey: 'Connect',
+          desc: 'Social mixers, board game evenings, community meetups and interactive gatherings.',
+          imageSlot: 'i6',
+          image: IMAGES.i6,
+          fallback: getSlotFallbackUrl('i6', 'CONNECT'),
+          accent: 'bg-brand-ink text-white'
+        },
+        {
+          name: 'DISCOVER',
+          filterKey: 'Discover',
+          desc: 'Interactive workshops, personality games and self-discovery activities.',
+          imageSlot: 'i7',
+          image: IMAGES.i7,
+          fallback: getSlotFallbackUrl('i7', 'DISCOVER'),
+          accent: 'bg-brand-blue text-white'
+        }
+      ];
+
+      const upcomingPreview = EXPERIENCES.slice(0, 4);
+
+      return `
+        <div class="page-enter">
+          <!-- =============================================================== -->
+          <!-- HERO SECTION: Editorial Lifestyle Composition (i1, i2, i3)      -->
+          <!-- =============================================================== -->
+          <section class="relative overflow-hidden bg-paper pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-brand-border">
+            <!-- Subtle Abstract Organic Background Blobs -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-blue/8 blur-3xl"></div>
+            <div class="pointer-events-none absolute bottom-0 left-10 w-80 h-80 rounded-full bg-brand-yellow/40 blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+                <!-- Left Editorial Copy -->
+                <div class="lg:col-span-6 space-y-7">
+                  <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-brand-border shadow-xs">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>
+                    <span class="text-xs font-display font-bold tracking-wider uppercase text-brand-ink">Gurgaon &amp; Delhi NCR • For Curious 18–30s</span>
+                  </div>
+
+                  <div class="relative">
+                    <!-- Hand-drawn Butter Yellow Ribbon Doodle Accent -->
+                    <div class="hidden sm:block absolute -top-9 -left-6 transform -rotate-12">
+                      ${getRibbonDoodleSVG('w-16 h-10')}
+                    </div>
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[62px] text-brand-ink leading-[1.06]">
+                      Life is happening. <br/>
+                      <span class="relative inline-block">
+                        <span class="relative z-10 text-brand-blue">Be part of it.</span>
+                        <span class="absolute left-0 bottom-1.5 w-full h-3.5 bg-brand-yellow -z-0 rounded-full"></span>
+                      </span>
+                    </h1>
+                  </div>
+
+                  <p class="text-brand-slate text-lg sm:text-xl leading-relaxed max-w-xl font-normal">
+                    Discover experiences, meet new people and make your ordinary days extraordinary.
+                  </p>
+
+                  <!-- Hero CTAs -->
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+                    <button onclick="navigateTo('explore')" class="inline-flex items-center justify-center gap-2.5 bg-brand-blue hover:bg-brand-blueDark text-white font-display font-bold text-base px-8 py-4 rounded-full shadow-pill transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+                      <span>Explore Experiences</span>
+                      <span class="text-brand-yellow text-lg">→</span>
+                    </button>
+                    <button onclick="navigateTo('community')" class="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellowDeep text-brand-ink font-display font-bold text-base px-8 py-4 rounded-full border border-amber-300/70 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+                      <span>Join Our Community</span>
+                    </button>
+                  </div>
+
+                  <!-- Editorial Trust / Ethos Strip -->
+                  <div class="pt-4 grid grid-cols-3 gap-4 max-w-lg border-t border-brand-border">
+                    <div>
+                      <p class="font-display font-extrabold text-lg text-brand-ink">18–30</p>
+                      <p class="text-xs text-brand-slate">Curated peer circle</p>
+                    </div>
+                    <div>
+                      <p class="font-display font-extrabold text-lg text-brand-ink">4 Pillars</p>
+                      <p class="text-xs text-brand-slate">Explore, Create, Connect, Discover</p>
+                    </div>
+                    <div>
+                      <p class="font-display font-extrabold text-lg text-brand-ink">NCR First</p>
+                      <p class="text-xs text-brand-slate">Gurgaon &amp; South Delhi</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Editorial Photo Collage + Floating Lifestyle Badges -->
+                <div class="lg:col-span-6 relative">
+                  <div class="grid grid-cols-12 gap-4 items-center">
+                    <!-- Main Tall Photo (i1) -->
+                    <div class="col-span-7 relative">
+                      <div class="rounded-card-lg overflow-hidden border-2 border-white shadow-editorial aspect-[4/5] bg-brand-blue/10">
+                        <img
+                          src="${IMAGES.i1}"
+                          onerror="this.onerror=null;this.src='${getSlotFallbackUrl('i1', 'Hero Main')}';"
+                          alt="Young adults connecting at an eventissh social table in Gurgaon"
+                          class="w-full h-full object-cover"
+                        />
+                      </div>
+                      <!-- Floating Sticker Top-Left -->
+                      <div class="animate-float absolute -top-4 -left-3 sm:-left-5 bg-brand-blue text-white px-4 py-2.5 rounded-2xl shadow-editorial border border-white/20">
+                        <div class="flex items-center gap-2">
+                          <span class="w-2.5 h-2.5 rounded-full bg-brand-yellow"></span>
+                          <span class="font-display font-bold text-xs tracking-wide">Small-Group Vibes</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Stacked Right Two Photos (i2, i3) -->
+                    <div class="col-span-5 space-y-4">
+                      <div class="rounded-card overflow-hidden border-2 border-white shadow-editorial aspect-square bg-brand-yellowSoft">
+                        <img
+                          src="${IMAGES.i2}"
+                          onerror="this.onerror=null;this.src='${getSlotFallbackUrl('i2', 'Hero Create')}';"
+                          alt="Hands shaping clay at a creative pottery session"
+                          class="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div class="rounded-card overflow-hidden border-2 border-white shadow-editorial aspect-[4/3] bg-slate-100">
+                        <img
+                          src="${IMAGES.i3}"
+                          onerror="this.onerror=null;this.src='${getSlotFallbackUrl('i3', 'Hero Connect')}';"
+                          alt="Evening board game and conversation session"
+                          class="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Floating Bottom-Right Editorial Card -->
+                  <div class="animate-float-delayed mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:right-4 bg-white border border-brand-border px-5 py-3.5 rounded-2xl shadow-editorial flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-brand-yellow flex items-center justify-center font-display font-extrabold text-brand-ink text-lg shrink-0">
+                      e.
+                    </div>
+                    <div>
+                      <p class="font-display font-bold text-xs text-brand-ink">Zero Awkward Small Talk</p>
+                      <p class="text-[11px] text-brand-slate">Thoughtfully hosted formats for solo &amp; duo guests</p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- SECTION: WHAT IS eventissh?                                      -->
+          <!-- =============================================================== -->
+          <section class="py-20 lg:py-24 bg-white border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl mx-auto text-center space-y-5">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-yellowSoft text-brand-ink font-display font-bold text-xs uppercase tracking-widest border border-amber-200">
+                  What is eventissh?
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-brand-ink leading-tight">
+                  Not just events. <span class="text-brand-blue">Experiences.</span>
+                </h2>
+                <p class="text-brand-slate text-lg sm:text-xl leading-relaxed">
+                  We create spaces where people come together, explore their interests, express themselves and experience something different.
+                </p>
+              </div>
+
+              <!-- 3 Editorial Philosophy Pillars -->
+              <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="p-8 rounded-card bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-colors">
+                  <div class="w-12 h-12 rounded-2xl bg-brand-blue text-brand-yellow flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-brand-ink mb-2">Thoughtfully Curated</h3>
+                  <p class="text-brand-slate text-sm leading-relaxed">
+                    Every gathering is designed from scratch—from tactile craft kits and clue trails to table prompts—so you never feel like just another ticket number.
+                  </p>
+                </div>
+
+                <div class="p-8 rounded-card bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-colors">
+                  <div class="w-12 h-12 rounded-2xl bg-brand-yellow text-brand-ink flex items-center justify-center mb-6 border border-amber-300/60">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-brand-ink mb-2">Effortless Human Connection</h3>
+                  <p class="text-brand-slate text-sm leading-relaxed">
+                    Whether you show up solo or with a friend, our hosts warm up the room naturally—turning strangers across Gurgaon &amp; Delhi into familiar faces.
+                  </p>
+                </div>
+
+                <div class="p-8 rounded-card bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-colors">
+                  <div class="w-12 h-12 rounded-2xl bg-brand-ink text-brand-yellow flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-brand-ink mb-2">Beyond Everyday Routines</h3>
+                  <p class="text-brand-slate text-sm leading-relaxed">
+                    Weekends shouldn't just be recovery from work or college. Step into sunlit cafés, hidden trails, and creative studios across NCR.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- SECTION: EXPLORE YOUR NEXT EXPERIENCE (4 Categories)            -->
+          <!-- =============================================================== -->
+          <section class="py-20 lg:py-24 bg-paper border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                  <span class="text-xs font-display font-bold uppercase tracking-widest text-brand-blue">Four Ways To Experience</span>
+                  <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-ink mt-2">
+                    Explore Your Next Experience
+                  </h2>
+                </div>
+                <p class="text-brand-slate text-sm sm:text-base max-w-md">
+                  Pick a mood that matches your weekend energy—from outdoor city trails to cozy tactile workshops.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${categories.map((cat, idx) => `
+                  <div class="group bg-white rounded-card border border-brand-border overflow-hidden shadow-editorial hover:shadow-editorial-hover transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+                    <div>
+                      <div class="relative aspect-[4/3] overflow-hidden bg-brand-canvas">
+                        <img
+                          src="${cat.image}"
+                          onerror="this.onerror=null;this.src='${cat.fallback}';"
+                          alt="${cat.name} category"
+                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                        />
+                        <div class="absolute top-3.5 left-3.5">
+                          <span class="px-3.5 py-1.5 rounded-full font-display font-extrabold text-xs tracking-wider ${cat.accent} shadow-xs">
+                            0${idx + 1} • ${cat.name}
+                          </span>
+                        </div>
+                      </div>
+                      <div class="p-6">
+                        <h3 class="font-display font-extrabold text-xl text-brand-ink">${cat.name}</h3>
+                        <p class="text-brand-slate text-sm mt-2.5 leading-relaxed">
+                          ${cat.desc}
+                        </p>
+                      </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                      <button
+                        onclick="navigateToExploreCategory('${cat.filterKey}')"
+                        class="w-full py-3 px-4 rounded-full bg-brand-canvas group-hover:bg-brand-blue text-brand-ink group-hover:text-white border border-brand-border group-hover:border-brand-blue font-display font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <span>Explore ${cat.filterKey}</span>
+                        <span>→</span>
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- SECTION: UPCOMING EXPERIENCES                                   -->
+          <!-- =============================================================== -->
+          <section class="py-20 lg:py-24 bg-white border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-display font-bold uppercase tracking-wider mb-3">
+                    <span>Gurgaon &amp; Delhi NCR Calendar</span>
+                  </div>
+                  <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-ink">
+                    Upcoming Experiences
+                  </h2>
+                </div>
+                <button onclick="navigateTo('explore')" class="self-start md:self-auto inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-canvas hover:bg-brand-yellowSoft text-brand-ink font-display font-bold text-sm border border-brand-border transition-colors cursor-pointer">
+                  <span>View All Experiences</span>
+                  <span>→</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                ${upcomingPreview.map(exp => renderExperienceCard(exp)).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- SECTION: WHY eventissh?                                          -->
+          <!-- =============================================================== -->
+          <section class="py-20 lg:py-24 bg-paper border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                  <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-yellow text-brand-ink font-display font-bold text-xs uppercase tracking-wider">
+                    Why eventissh?
+                  </span>
+                  <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-brand-ink leading-tight">
+                    Your weekends deserve better plans.
+                  </h2>
+                  <p class="text-brand-slate text-base sm:text-lg leading-relaxed">
+                    Instead of repeating the same Friday night dinner or scrolling through Sunday afternoon, step into rooms designed for genuine curiosity.
+                  </p>
+                  <div class="pt-2">
+                    <button onclick="navigateTo('about')" class="inline-flex items-center gap-2 font-display font-bold text-sm text-brand-blue hover:text-brand-ink transition-colors cursor-pointer">
+                      <span>Read the eventissh Story</span>
+                      <span>→</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div class="p-7 rounded-card bg-white border border-brand-border shadow-editorial">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-yellow font-display font-extrabold text-brand-ink text-sm mb-4">01</span>
+                    <h3 class="font-display font-bold text-xl text-brand-ink">Discover something new.</h3>
+                    <p class="text-brand-slate text-sm mt-2 leading-relaxed">Try ceramics, linocut printmaking, city clue trails, or guided conversational salons without needing prior expertise.</p>
+                  </div>
+
+                  <div class="p-7 rounded-card bg-white border border-brand-border shadow-editorial">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-blue font-display font-extrabold text-white text-sm mb-4">02</span>
+                    <h3 class="font-display font-bold text-xl text-brand-ink">Meet interesting people.</h3>
+                    <p class="text-brand-slate text-sm mt-2 leading-relaxed">Connect with thoughtful students, founders, designers, and young professionals across Gurgaon and Delhi NCR.</p>
+                  </div>
+
+                  <div class="p-7 rounded-card bg-white border border-brand-border shadow-editorial">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-blue font-display font-extrabold text-white text-sm mb-4">03</span>
+                    <h3 class="font-display font-bold text-xl text-brand-ink">Explore your interests.</h3>
+                    <p class="text-brand-slate text-sm mt-2 leading-relaxed">Follow your creative and adventurous instincts in low-pressure, welcoming environments.</p>
+                  </div>
+
+                  <div class="p-7 rounded-card bg-white border border-brand-border shadow-editorial">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-yellow font-display font-extrabold text-brand-ink text-sm mb-4">04</span>
+                    <h3 class="font-display font-bold text-xl text-brand-ink">Create unforgettable memories.</h3>
+                    <p class="text-brand-slate text-sm mt-2 leading-relaxed">Walk home with hand-made keepsakes, Polaroid snapshots, and stories worth sharing on Monday.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- SECTION: THE eventissh COMMUNITY (Honest Founding Season Preview)-->
+          <!-- =============================================================== -->
+          <section class="py-20 lg:py-24 bg-white border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="max-w-2xl">
+                  <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-yellowSoft text-brand-ink border border-amber-300/60 text-xs font-display font-bold uppercase tracking-wider mb-3">
+                    The eventissh Community
+                  </span>
+                  <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-ink">
+                    Built for people who show up with curiosity.
+                  </h2>
+                  <p class="text-brand-slate text-base mt-3">
+                    We are kicking off our Founding Season across Gurgaon &amp; South Delhi. Explore our behind-the-scenes moodboard, upcoming community circles, and join the founding member list.
+                  </p>
+                </div>
+                <button onclick="navigateTo('community')" class="self-start md:self-auto inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-blue text-white font-display font-bold text-sm shadow-pill hover:bg-brand-blueDark transition-colors cursor-pointer">
+                  <span>Explore Community Hub</span>
+                  <span>→</span>
+                </button>
+              </div>
+
+              <!-- Transparent Visual Moodboard & Founding Circle Grid (i14, i15) -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="relative rounded-card overflow-hidden border border-brand-border aspect-[4/3] group">
+                  <img
+                    src="${IMAGES.i14}"
+                    onerror="this.onerror=null;this.src='${getSlotFallbackUrl('i14', 'Founding Circle')}';"
+                    alt="Community table moodboard"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/20 to-transparent p-6 flex flex-col justify-end">
+                    <span class="text-[11px] font-display font-bold uppercase tracking-wider text-brand-yellow">Founding Season Moodboard</span>
+                    <p class="font-display font-bold text-white text-lg mt-1">Intimate 16–24 Guest Tables</p>
+                  </div>
+                </div>
+
+                <div class="relative rounded-card overflow-hidden border border-brand-border aspect-[4/3] group">
+                  <img
+                    src="${IMAGES.i15}"
+                    onerror="this.onerror=null;this.src='${getSlotFallbackUrl('i15', 'Tactile Kits')}';"
+                    alt="Behind the scenes craft kit prep"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/20 to-transparent p-6 flex flex-col justify-end">
+                    <span class="text-[11px] font-display font-bold uppercase tracking-wider text-brand-yellow">Behind The Scenes</span>
+                    <p class="font-display font-bold text-white text-lg mt-1">Hand-Packed Tactile Kits</p>
+                  </div>
+                </div>
+
+                <div class="rounded-card bg-brand-canvas border border-brand-border p-7 flex flex-col justify-between">
+                  <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-brand-border text-[11px] font-bold text-brand-blue mb-4">
+                      <span>●</span>
+                      <span>Participant Stories Archive</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-brand-ink">Real stories, zero fluff.</h3>
+                    <p class="text-brand-slate text-sm mt-2.5 leading-relaxed">
+                      We never publish fabricated reviews. As our Founding Season sessions wrap in Gurgaon &amp; Delhi NCR, verified attendee reflections and photo reels go live right here.
+                    </p>
+                  </div>
+                  <button onclick="navigateTo('community')" class="mt-6 w-full py-3 px-4 rounded-full bg-white hover:bg-brand-yellow border border-brand-border text-brand-ink font-display font-bold text-sm transition-colors cursor-pointer">
+                    Join the Founding Circle →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- SECTION: FINAL CTA                                              -->
+          <!-- =============================================================== -->
+          <section class="py-16 lg:py-20 bg-paper">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="relative rounded-card-lg bg-brand-blue px-6 py-14 sm:px-14 sm:py-20 overflow-hidden text-center shadow-editorial">
+                <!-- Decorative Butter Yellow Ribbon & Organic Rings -->
+                <div class="pointer-events-none absolute -top-16 -left-16 w-64 h-64 rounded-full border-[24px] border-brand-yellow/15"></div>
+                <div class="pointer-events-none absolute -bottom-20 -right-12 w-72 h-72 rounded-full bg-brand-ink/30"></div>
+
+                <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+                  ${getRibbonDoodleSVG('w-20 h-12 mb-4')}
+                  <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight">
+                    Your next favourite experience is waiting.
+                  </h2>
+                  <p class="text-blue-100 text-base sm:text-lg mt-4 max-w-lg">
+                    Curated small-group experiences across Gurgaon &amp; Delhi NCR. Come solo or bring your favorite person.
+                  </p>
+                  <button onclick="navigateTo('explore')" class="mt-8 inline-flex items-center gap-2.5 bg-brand-yellow hover:bg-brand-yellowDeep text-brand-ink font-display font-extrabold text-base px-9 py-4 rounded-full shadow-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+                    <span>Explore Experiences</span>
+                    <span>→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. PAGE 2: EXPLORE EXPERIENCES DISCOVERY INTERFACE
+    // -----------------------------------------------------------------------
+    function getFilteredExperiences() {
+      return EXPERIENCES.filter(exp => {
+        const q = state.filters.search.trim().toLowerCase();
+        const matchesSearch = !q ||
+          exp.title.toLowerCase().includes(q) ||
+          exp.tagline.toLowerCase().includes(q) ||
+          exp.location.toLowerCase().includes(q) ||
+          exp.venue.toLowerCase().includes(q) ||
+          exp.category.toLowerCase().includes(q);
+
+        const matchesCategory = state.filters.category === 'All' || exp.category === state.filters.category;
+        const matchesLocation = state.filters.location === 'All NCR' || exp.region === state.filters.location;
+        const matchesDate = state.filters.date === 'All Dates' || exp.dateFilter === state.filters.date;
+
+        let matchesPrice = true;
+        if (state.filters.price === 'Under ₹799') matchesPrice = exp.price <= 799;
+        else if (state.filters.price === '₹800 – ₹1,499') matchesPrice = exp.price >= 800 && exp.price <= 1499;
+        else if (state.filters.price === '₹1,500+') matchesPrice = exp.price >= 1500;
+
+        return matchesSearch && matchesCategory && matchesLocation && matchesDate && matchesPrice;
+      });
+    }
+
+    function updateExploreFilter(key, value) {
+      state.filters[key] = value;
+      renderApp();
+    }
+
+    function resetExploreFilters() {
+      state.filters = {
+        search: '',
+        category: 'All',
+        location: 'All NCR',
+        date: 'All Dates',
+        price: 'All Prices'
+      };
+      renderApp();
+    }
+
+    function renderExplorePage() {
+      const filtered = getFilteredExperiences();
+      const featuredExp = EXPERIENCES.find(e => e.featured) || EXPERIENCES[0];
+      const categories = ['All', 'Explore', 'Create', 'Connect', 'Discover'];
+
+      return `
+        <div class="page-enter">
+          <!-- Header & Search / Filter Bar -->
+          <section class="bg-paper pt-10 pb-10 border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+              <div class="max-w-3xl">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-brand-blue/10 text-brand-blue font-display font-bold text-xs uppercase tracking-wider mb-3">
+                  Experience Discovery • Gurgaon &amp; Delhi NCR
+                </span>
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-brand-ink">
+                  Find something worth leaving the house for.
+                </h1>
+              </div>
+
+              <!-- Search & Dropdown Filters Box -->
+              <div class="bg-white p-4 sm:p-6 rounded-card border border-brand-border shadow-editorial space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                  <!-- Search Input -->
+                  <div class="lg:col-span-5 relative">
+                    <svg class="w-5 h-5 text-brand-slate absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                    </svg>
+                    <input
+                      type="text"
+                      value="${escapeHtml(state.filters.search)}"
+                      oninput="updateExploreFilter('search', this.value)"
+                      placeholder="Search pottery, board games, Galleria, CyberHub..."
+                      class="w-full pl-12 pr-4 py-3 rounded-2xl bg-brand-canvas border border-brand-border text-sm text-brand-ink placeholder:text-brand-slate/70 focus:outline-none focus:border-brand-blue transition-colors"
+                    />
+                  </div>
+
+                  <!-- Location Filter -->
+                  <div class="lg:col-span-3">
+                    <select
+                      onchange="updateExploreFilter('location', this.value)"
+                      aria-label="Filter by Location"
+                      class="w-full px-4 py-3 rounded-2xl bg-brand-canvas border border-brand-border text-sm font-medium text-brand-ink focus:outline-none focus:border-brand-blue"
+                    >
+                      <option value="All NCR" ${state.filters.location === 'All NCR' ? 'selected' : ''}>📍 All Delhi NCR</option>
+                      <option value="Gurgaon" ${state.filters.location === 'Gurgaon' ? 'selected' : ''}>📍 Gurgaon (CyberHub / Galleria / GCR)</option>
+                      <option value="South Delhi" ${state.filters.location === 'South Delhi' ? 'selected' : ''}>📍 South Delhi (Chattarpur / HKV)</option>
+                    </select>
+                  </div>
+
+                  <!-- Date Filter -->
+                  <div class="lg:col-span-2">
+                    <select
+                      onchange="updateExploreFilter('date', this.value)"
+                      aria-label="Filter by Date"
+                      class="w-full px-4 py-3 rounded-2xl bg-brand-canvas border border-brand-border text-sm font-medium text-brand-ink focus:outline-none focus:border-brand-blue"
+                    >
+                      <option value="All Dates" ${state.filters.date === 'All Dates' ? 'selected' : ''}>📅 Any Date</option>
+                      <option value="This Weekend" ${state.filters.date === 'This Weekend' ? 'selected' : ''}>📅 This Weekend</option>
+                      <option value="Next Week" ${state.filters.date === 'Next Week' ? 'selected' : ''}>📅 Next Week</option>
+                      <option value="This Month" ${state.filters.date === 'This Month' ? 'selected' : ''}>📅 Upcoming Month</option>
+                    </select>
+                  </div>
+
+                  <!-- Price Filter -->
+                  <div class="lg:col-span-2">
+                    <select
+                      onchange="updateExploreFilter('price', this.value)"
+                      aria-label="Filter by Price"
+                      class="w-full px-4 py-3 rounded-2xl bg-brand-canvas border border-brand-border text-sm font-medium text-brand-ink focus:outline-none focus:border-brand-blue"
+                    >
+                      <option value="All Prices" ${state.filters.price === 'All Prices' ? 'selected' : ''}>💳 Any Price</option>
+                      <option value="Under ₹799" ${state.filters.price === 'Under ₹799' ? 'selected' : ''}>Under ₹799</option>
+                      <option value="₹800 – ₹1,499" ${state.filters.price === '₹800 – ₹1,499' ? 'selected' : ''}>₹800 – ₹1,499</option>
+                      <option value="₹1,500+" ${state.filters.price === '₹1,500+' ? 'selected' : ''}>₹1,500+</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex items-center justify-between flex-wrap gap-3 pt-2 border-t border-brand-border">
+                  <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+                    ${categories.map(cat => {
+                      const active = state.filters.category === cat;
+                      return `
+                        <button
+                          onclick="updateExploreFilter('category', '${cat}')"
+                          class="px-5 py-2 rounded-full font-display font-bold text-xs tracking-wide transition-all cursor-pointer shrink-0 ${
+                            active
+                              ? 'bg-brand-blue text-white shadow-xs'
+                              : 'bg-brand-canvas text-brand-slate hover:text-brand-ink border border-brand-border'
+                          }"
+                        >
+                          ${cat}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <div class="flex items-center gap-3 text-xs text-brand-slate">
+                    <span>Showing <strong class="text-brand-ink">${filtered.length}</strong> experience${filtered.length === 1 ? '' : 's'}</span>
+                    ${(state.filters.category !== 'All' || state.filters.location !== 'All NCR' || state.filters.date !== 'All Dates' || state.filters.price !== 'All Prices' || state.filters.search) ? `
+                      <button onclick="resetExploreFilters()" class="text-brand-blue font-bold hover:underline cursor-pointer">Reset filters</button>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Featured Experience Spotlight (when viewing All) -->
+          ${state.filters.category === 'All' && !state.filters.search ? `
+            <section class="pt-12 pb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="rounded-card-lg bg-white border border-brand-border shadow-editorial overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-6 aspect-[16/10] lg:aspect-auto relative bg-brand-canvas">
+                  <img
+                    src="${featuredExp.image}"
+                    onerror="this.onerror=null;this.src='${featuredExp.fallbackImage}';"
+                    alt="${escapeHtml(featuredExp.title)}"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="absolute top-4 left-4">
+                    <span class="px-4 py-1.5 rounded-full bg-brand-yellow text-brand-ink font-display font-extrabold text-xs uppercase tracking-wider shadow-xs">
+                      ★ Featured Experience
+                    </span>
+                  </div>
+                </div>
+                <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+                  <div class="space-y-3">
+                    <div class="flex items-center gap-2 text-xs font-bold text-brand-blue">
+                      <span>${escapeHtml(featuredExp.category)}</span>
+                      <span>•</span>
+                      <span>${escapeHtml(featuredExp.date)}</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-ink">
+                      ${escapeHtml(featuredExp.title)}
+                    </h2>
+                    <p class="text-brand-slate text-sm sm:text-base leading-relaxed">
+                      ${escapeHtml(featuredExp.description)}
+                    </p>
+                    <p class="text-xs font-semibold text-brand-ink pt-1">
+                      📍 ${escapeHtml(featuredExp.venue)} — ${escapeHtml(featuredExp.location)}
+                    </p>
+                  </div>
+                  <div class="pt-4 border-t border-brand-border flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <span class="text-xs text-brand-slate block">Tickets from</span>
+                      <span class="font-display font-extrabold text-2xl text-brand-ink">${formatINR(featuredExp.price)}</span>
+                    </div>
+                    <button onclick="openEventDetails('${featuredExp.id}')" class="px-7 py-3.5 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white font-display font-bold text-sm shadow-pill transition-all cursor-pointer">
+                      View Details &amp; Book →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- Filtered Experiences Grid -->
+          <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-7 flex items-center justify-between">
+              <h2 class="font-display font-extrabold text-2xl text-brand-ink">
+                ${state.filters.category === 'All' ? 'All Upcoming Experiences' : `${state.filters.category} Experiences`}
+              </h2>
+            </div>
+
+            ${filtered.length > 0 ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                ${filtered.map(exp => renderExperienceCard(exp)).join('')}
+              </div>
+            ` : `
+              <div class="bg-white rounded-card border border-brand-border p-12 text-center max-w-lg mx-auto space-y-4">
+                <div class="w-14 h-14 rounded-2xl bg-brand-yellowSoft text-brand-ink flex items-center justify-center mx-auto font-display font-extrabold text-xl">?</div>
+                <h3 class="font-display font-bold text-xl text-brand-ink">No matching experiences found</h3>
+                <p class="text-brand-slate text-sm">Try clearing one of your location, date, or category filters to explore everything happening across Gurgaon &amp; Delhi NCR.</p>
+                <button onclick="resetExploreFilters()" class="px-6 py-3 rounded-full bg-brand-blue text-white font-display font-bold text-sm cursor-pointer">
+                  Show All Experiences
+                </button>
+              </div>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. DEDICATED EVENT DETAILS PAGE + 6-STEP RAZORPAY-COMPLIANT BOOKING FLOW
+    // -----------------------------------------------------------------------
+    function setBookingStep(step) {
+      state.booking.step = step;
+      renderApp();
+      const flowEl = document.getElementById('booking-flow-anchor');
+      if (flowEl) flowEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function selectTicketType(ticketTypeId) {
+      state.booking.ticketTypeId = ticketTypeId;
+      renderApp();
+    }
+
+    function updateTicketQuantity(delta) {
+      const next = Math.min(4, Math.max(1, state.booking.quantity + delta));
+      state.booking.quantity = next;
+      renderApp();
+    }
+
+    function updateParticipantField(field, value) {
+      state.booking.participant[field] = value;
+    }
+
+    function proceedToReviewStep(e) {
+      e.preventDefault();
+      const p = state.booking.participant;
+      if (!p.fullName.trim() || !p.email.trim() || !p.phone.trim() || !p.age) {
+        showToast('Missing Details', 'Please complete your full name, email, phone number, and age before reviewing.', 'warning');
+        return;
+      }
+      setBookingStep(4);
+    }
+
+    function saveRazorpayKey(val) {
+      state.booking.razorpayKeyId = val.trim();
+      localStorage.setItem('eventissh_rzp_key', state.booking.razorpayKeyId);
+      renderApp();
+      showToast('Gateway Key Saved', state.booking.razorpayKeyId ? 'Razorpay Merchant Key ID updated.' : 'Razorpay Key ID cleared.', 'info');
+    }
+
+    function initiateRazorpayCheckout(eventId) {
+      const exp = EXPERIENCES.find(e => e.id === eventId);
+      if (!exp) return;
+      const ticket = exp.ticketTypes.find(t => t.id === state.booking.ticketTypeId) || exp.ticketTypes[0];
+      const subtotal = ticket.price * state.booking.quantity;
+      const keyId = state.booking.razorpayKeyId.trim();
+
+      // STRICT COMPLIANCE: Never simulate a successful payment or issue a booking confirmation
+      // without an actual verified Razorpay payment callback.
+      if (!keyId || !keyId.startsWith('rzp_')) {
+        showToast(
+          'Payment Gateway Awaiting Configuration',
+          'No live Razorpay Merchant Key ID (rzp_test_... or rzp_live_...) is configured yet. Tickets cannot be confirmed without verified payment.',
+          'warning'
+        );
+        return;
+      }
+
+      if (typeof window.Razorpay === 'undefined') {
+        showToast('SDK Unavailable', 'Razorpay Checkout SDK could not be loaded. Please check your internet connection.', 'warning');
+        return;
+      }
+
+      const options = {
+        key: keyId,
+        amount: subtotal * 100, // Amount in paise
+        currency: 'INR',
+        name: 'eventissh',
+        description: `${exp.title} — ${ticket.name} (x${state.booking.quantity})`,
+        handler: function (response) {
+          // Only fires when Razorpay returns a genuine verified payment ID
+          if (response && response.razorpay_payment_id) {
+            const uniqueRef = 'EVT-NCR-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+            state.booking.confirmedBooking = {
+              reference: uniqueRef,
+              paymentId: response.razorpay_payment_id,
+              eventTitle: exp.title,
+              date: exp.date,
+              time: exp.time,
+              venue: exp.venue,
+              location: exp.location,
+              ticketName: ticket.name,
+              quantity: state.booking.quantity,
+              totalPaid: subtotal,
+              participant: { ...state.booking.participant },
+              bookedAt: new Date().toLocaleString('en-IN')
+            };
+            setBookingStep(6);
+            showToast('Payment Verified!', `Booking ${uniqueRef} confirmed via Razorpay.`, 'success');
+          }
+        },
+        prefill: {
+          name: state.booking.participant.fullName,
+          email: state.booking.participant.email,
+          contact: state.booking.participant.phone
+        },
+        notes: {
+          event_id: exp.id,
+          ticket_type: ticket.name,
+          quantity: String(state.booking.quantity)
+        },
+        theme: {
+          color: '#3E73B4'
+        }
+      };
+
+      try {
+        const rzp = new window.Razorpay(options);
+        rzp.on('payment.failed', function (resp) {
+          showToast('Payment Not Completed', resp.error?.description || 'Transaction was cancelled or declined.', 'warning');
+        });
+        rzp.open();
+      } catch (err) {
+        showToast('Checkout Error', 'Could not initialize Razorpay checkout. Verify your Merchant Key ID.', 'warning');
+      }
+    }
+
+    function renderEventDetailPage() {
+      const exp = EXPERIENCES.find(e => e.id === state.selectedEventId) || EXPERIENCES[0];
+      const selectedTicket = exp.ticketTypes.find(t => t.id === state.booking.ticketTypeId) || exp.ticketTypes[0];
+      const subtotal = selectedTicket.price * state.booking.quantity;
+      const hasSeats = typeof exp.availableSeats === 'number' && exp.availableSeats > 0;
+      const step = state.booking.step;
+
+      const stepLabels = [
+        { num: 1, label: 'Ticket Type' },
+        { num: 2, label: 'Quantity' },
+        { num: 3, label: 'Details' },
+        { num: 4, label: 'Review' },
+        { num: 5, label: 'Payment' },
+        { num: 6, label: 'Confirmed' }
+      ];
+
+      return `
+        <div class="page-enter bg-paper pb-20">
+          <!-- Back Navigation Bar -->
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+            <button onclick="navigateTo('explore')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-brand-border text-sm font-display font-bold text-brand-ink hover:bg-brand-yellowSoft transition-colors cursor-pointer">
+              <span>←</span>
+              <span>Back to Explore</span>
+            </button>
+          </div>
+
+          <!-- Large Editorial Cover & Main Content -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-card-lg overflow-hidden border border-brand-border bg-white shadow-editorial">
+              <!-- Hero Cover Image -->
+              <div class="relative aspect-[16/9] sm:aspect-[21/9] bg-brand-canvas overflow-hidden">
+                <img
+                  src="${exp.image}"
+                  onerror="this.onerror=null;this.src='${exp.fallbackImage}';"
+                  alt="${escapeHtml(exp.title)}"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/75 via-transparent to-transparent"></div>
+                <div class="absolute bottom-5 left-5 sm:bottom-8 sm:left-8 right-5 flex flex-wrap items-end justify-between gap-4">
+                  <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                      <span class="px-3.5 py-1 rounded-full bg-brand-yellow text-brand-ink font-display font-extrabold text-xs uppercase tracking-wider">
+                        ${escapeHtml(exp.category)}
+                      </span>
+                      ${hasSeats ? `
+                        <span class="px-3.5 py-1 rounded-full bg-white/95 text-brand-ink font-semibold text-xs">
+                          ${exp.availableSeats} spots available
+                        </span>
+                      ` : ''}
+                    </div>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-white leading-tight">
+                      ${escapeHtml(exp.title)}
+                    </h1>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Event Details Two-Column Body -->
+              <div class="p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+                <!-- Left 7 Columns: Story, Inclusions, Instructions -->
+                <div class="lg:col-span-7 space-y-8">
+                  <!-- Quick Metadata Grid -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-card bg-brand-canvas border border-brand-border">
+                    <div>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-brand-slate">Date &amp; Time</span>
+                      <p class="font-display font-bold text-sm text-brand-ink mt-1">${escapeHtml(exp.date)}</p>
+                      <p class="text-xs text-brand-slate">${escapeHtml(exp.time)}</p>
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-brand-slate">Venue &amp; Location</span>
+                      <p class="font-display font-bold text-sm text-brand-ink mt-1">${escapeHtml(exp.venue)}</p>
+                      <p class="text-xs text-brand-slate">${escapeHtml(exp.location)}</p>
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-brand-slate">Age Eligibility</span>
+                      <p class="font-display font-bold text-sm text-brand-ink mt-1">${escapeHtml(exp.ageEligibility)}</p>
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-brand-slate">Organizer</span>
+                      <p class="font-display font-bold text-sm text-brand-ink mt-1">${escapeHtml(exp.organizer)}</p>
+                    </div>
+                  </div>
+
+                  <!-- Full Description -->
+                  <div class="space-y-3">
+                    <h2 class="font-display font-bold text-xl text-brand-ink">About This Experience</h2>
+                    <p class="text-brand-slate text-base leading-relaxed">
+                      ${escapeHtml(exp.description)}
+                    </p>
+                  </div>
+
+                  <!-- What's Included -->
+                  <div class="space-y-3">
+                    <h3 class="font-display font-bold text-lg text-brand-ink">What's Included</h3>
+                    <ul class="space-y-2.5">
+                      ${exp.whatsIncluded.map(item => `
+                        <li class="flex items-start gap-3 text-sm text-brand-slate">
+                          <span class="w-5 h-5 rounded-full bg-brand-yellow text-brand-ink font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                          <span>${escapeHtml(item)}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+
+                  <!-- Important Instructions -->
+                  <div class="p-6 rounded-card bg-brand-yellowSoft/60 border border-amber-200/80 space-y-2.5">
+                    <h3 class="font-display font-bold text-base text-brand-ink">Important Instructions</h3>
+                    <ul class="space-y-2 text-sm text-brand-slate list-disc pl-5">
+                      ${exp.instructions.map(inst => `<li>${escapeHtml(inst)}</li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Right 5 Columns: Structured 6-Step Booking Flow -->
+                <div id="booking-flow-anchor" class="lg:col-span-5">
+                  <div class="sticky top-24 rounded-card bg-white border-2 border-brand-blue/20 shadow-editorial p-6 sm:p-7 space-y-6">
+                    <div class="flex items-center justify-between border-b border-brand-border pb-4">
+                      <div>
+                        <span class="text-[11px] font-display font-bold uppercase tracking-wider text-brand-blue">Reserve Your Spot</span>
+                        <h2 class="font-display font-extrabold text-xl text-brand-ink">Experience Booking</h2>
+                      </div>
+                      <span class="px-3 py-1 rounded-full bg-brand-canvas border border-brand-border text-xs font-bold text-brand-ink">
+                        Step ${step} of 6
+                      </span>
+                    </div>
+
+                    <!-- 6-Step Progress Pills -->
+                    <div class="grid grid-cols-6 gap-1.5">
+                      ${stepLabels.map(s => `
+                        <div class="text-center">
+                          <div class="h-1.5 rounded-full transition-all ${s.num <= step ? 'bg-brand-blue' : 'bg-slate-200'}"></div>
+                          <span class="block text-[10px] mt-1 font-medium truncate ${s.num === step ? 'text-brand-blue font-bold' : 'text-brand-slate'}">${s.label}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+
+                    <!-- STEP 1: SELECT TICKET TYPE -->
+                    ${step === 1 ? `
+                      <div class="space-y-4">
+                        <p class="font-display font-bold text-sm text-brand-ink">1. Select Ticket Category</p>
+                        <div class="space-y-3">
+                          ${exp.ticketTypes.map(t => {
+                            const isSelected = t.id === selectedTicket.id;
+                            return `
+                              <button
+                                type="button"
+                                onclick="selectTicketType('${t.id}')"
+                                class="w-full text-left p-4 rounded-2xl border-2 transition-all cursor-pointer ${
+                                  isSelected
+                                    ? 'border-brand-blue bg-brand-blue/5'
+                                    : 'border-brand-border hover:border-brand-blue/40 bg-brand-canvas/50'
+                                }"
+                              >
+                                <div class="flex items-center justify-between gap-2">
+                                  <span class="font-display font-bold text-sm text-brand-ink">${escapeHtml(t.name)}</span>
+                                  <span class="font-display font-extrabold text-base text-brand-blue">${formatINR(t.price)}</span>
+                                </div>
+                                <p class="text-xs text-brand-slate mt-1">${escapeHtml(t.note)}</p>
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                        <button onclick="setBookingStep(2)" class="w-full py-3.5 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white font-display font-bold text-sm shadow-pill transition-colors cursor-pointer">
+                          Continue to Quantity →
+                        </button>
+                      </div>
+                    ` : ''}
+
+                    <!-- STEP 2: SELECT NUMBER OF TICKETS -->
+                    ${step === 2 ? `
+                      <div class="space-y-5">
+                        <p class="font-display font-bold text-sm text-brand-ink">2. Select Number of Tickets</p>
+                        <div class="p-5 rounded-2xl bg-brand-canvas border border-brand-border flex items-center justify-between">
+                          <div>
+                            <p class="font-display font-bold text-sm text-brand-ink">${escapeHtml(selectedTicket.name)}</p>
+                            <p class="text-xs text-brand-slate">${formatINR(selectedTicket.price)} per pass (Max 4)</p>
+                          </div>
+                          <div class="flex items-center gap-3">
+                            <button type="button" onclick="updateTicketQuantity(-1)" class="w-9 h-9 rounded-full bg-white border border-brand-border font-bold text-brand-ink hover:bg-brand-yellow cursor-pointer">−</button>
+                            <span class="font-display font-extrabold text-lg text-brand-ink w-6 text-center">${state.booking.quantity}</span>
+                            <button type="button" onclick="updateTicketQuantity(1)" class="w-9 h-9 rounded-full bg-white border border-brand-border font-bold text-brand-ink hover:bg-brand-yellow cursor-pointer">+</button>
+                          </div>
+                        </div>
+
+                        <div class="flex items-center justify-between px-2 text-sm">
+                          <span class="text-brand-slate">Subtotal (${state.booking.quantity} pass${state.booking.quantity > 1 ? 'es' : ''})</span>
+                          <span class="font-display font-extrabold text-lg text-brand-ink">${formatINR(subtotal)}</span>
+                        </div>
+
+                        <div class="flex gap-3">
+                          <button type="button" onclick="setBookingStep(1)" class="px-5 py-3.5 rounded-full bg-brand-canvas border border-brand-border font-display font-bold text-sm text-brand-ink cursor-pointer">← Back</button>
+                          <button type="button" onclick="setBookingStep(3)" class="flex-1 py-3.5 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white font-display font-bold text-sm shadow-pill cursor-pointer">Enter Details →</button>
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    <!-- STEP 3: ENTER PARTICIPANT DETAILS -->
+                    ${step === 3 ? `
+                      <form onsubmit="proceedToReviewStep(event)" class="space-y-4">
+                        <p class="font-display font-bold text-sm text-brand-ink">3. Participant Details</p>
+                        <div>
+                          <label class="block text-xs font-semibold text-brand-ink mb-1">Full Name *</label>
+                          <input type="text" required value="${escapeHtml(state.booking.participant.fullName)}" oninput="updateParticipantField('fullName', this.value)" placeholder="e.g., Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div>
+                            <label class="block text-xs font-semibold text-brand-ink mb-1">Email Address *</label>
+                            <input type="email" required value="${escapeHtml(state.booking.participant.email)}" oninput="updateParticipantField('email', this.value)" placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                          </div>
+                          <div>
+                            <label class="block text-xs font-semibold text-brand-ink mb-1">Phone (WhatsApp) *</label>
+                            <input type="tel" required value="${escapeHtml(state.booking.participant.phone)}" oninput="updateParticipantField('phone', this.value)" placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                          </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div>
+                            <label class="block text-xs font-semibold text-brand-ink mb-1">Age (18–30) *</label>
+                            <input type="number" min="18" max="35" required value="${escapeHtml(state.booking.participant.age)}" oninput="updateParticipantField('age', this.value)" placeholder="24" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                          </div>
+                          <div>
+                            <label class="block text-xs font-semibold text-brand-ink mb-1">Coming Solo or Duo?</label>
+                            <input type="text" value="${escapeHtml(state.booking.participant.vibeNote)}" oninput="updateParticipantField('vibeNote', this.value)" placeholder="Solo / First timer" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                          </div>
+                        </div>
+                        <div class="flex gap-3 pt-2">
+                          <button type="button" onclick="setBookingStep(2)" class="px-5 py-3.5 rounded-full bg-brand-canvas border border-brand-border font-display font-bold text-sm text-brand-ink cursor-pointer">← Back</button>
+                          <button type="submit" class="flex-1 py-3.5 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white font-display font-bold text-sm shadow-pill cursor-pointer">Review Booking →</button>
+                        </div>
+                      </form>
+                    ` : ''}
+
+                    <!-- STEP 4: REVIEW BOOKING INFORMATION -->
+                    ${step === 4 ? `
+                      <div class="space-y-4">
+                        <p class="font-display font-bold text-sm text-brand-ink">4. Review Booking Summary</p>
+                        <div class="p-4 rounded-2xl bg-brand-canvas border border-brand-border space-y-2.5 text-xs">
+                          <div class="flex justify-between">
+                            <span class="text-brand-slate">Experience</span>
+                            <span class="font-bold text-brand-ink text-right">${escapeHtml(exp.title)}</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-brand-slate">Date &amp; Time</span>
+                            <span class="font-semibold text-brand-ink">${escapeHtml(exp.date)} • ${escapeHtml(exp.time)}</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-brand-slate">Participant</span>
+                            <span class="font-semibold text-brand-ink">${escapeHtml(state.booking.participant.fullName)} (${escapeHtml(state.booking.participant.age)} yrs)</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-brand-slate">Ticket</span>
+                            <span class="font-semibold text-brand-ink">${escapeHtml(selectedTicket.name)} × ${state.booking.quantity}</span>
+                          </div>
+                          <div class="pt-2.5 border-t border-brand-border flex justify-between items-center text-sm">
+                            <span class="font-display font-bold text-brand-ink">Total Payable</span>
+                            <span class="font-display font-extrabold text-lg text-brand-blue">${formatINR(subtotal)}</span>
+                          </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                          <button type="button" onclick="setBookingStep(3)" class="px-5 py-3.5 rounded-full bg-brand-canvas border border-brand-border font-display font-bold text-sm text-brand-ink cursor-pointer">← Edit</button>
+                          <button type="button" onclick="setBookingStep(5)" class="flex-1 py-3.5 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white font-display font-bold text-sm shadow-pill cursor-pointer">Proceed to Payment →</button>
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    <!-- STEP 5: PROCEED TO SECURE PAYMENT (RAZORPAY GATEWAY) -->
+                    ${step === 5 ? `
+                      <div class="space-y-4">
+                        <p class="font-display font-bold text-sm text-brand-ink">5. Secure Payment via Razorpay</p>
+
+                        <div class="p-4 rounded-2xl bg-brand-yellowSoft/70 border border-amber-300/80 space-y-2">
+                          <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full ${state.booking.razorpayKeyId.startsWith('rzp_') ? 'bg-emerald-600' : 'bg-amber-600'}"></span>
+                            <span class="font-display font-bold text-xs text-brand-ink">
+                              ${state.booking.razorpayKeyId.startsWith('rzp_') ? 'Razorpay Key Configured' : 'Gateway Configuration Required'}
+                            </span>
+                          </div>
+                          <p class="text-xs text-brand-slate leading-relaxed">
+                            Per eventissh policy, tickets are <strong>never</strong> marked booked or confirmed without verified payment gateway confirmation from Razorpay.
+                          </p>
+                          <div class="pt-1">
+                            <label class="block text-[11px] font-bold text-brand-ink mb-1">Merchant Razorpay Key ID (for live checkout)</label>
+                            <input
+                              type="text"
+                              value="${escapeHtml(state.booking.razorpayKeyId)}"
+                              onchange="saveRazorpayKey(this.value)"
+                              placeholder="rzp_test_xxxxxxxxxxxxxx"
+                              class="w-full px-3 py-2 rounded-xl bg-white border border-brand-border text-xs font-mono text-brand-ink focus:outline-none focus:border-brand-blue"
+                            />
+                          </div>
+                        </div>
+
+                        <div class="flex items-center justify-between px-1 text-sm">
+                          <span class="text-brand-slate">Amount Due</span>
+                          <span class="font-display font-extrabold text-xl text-brand-ink">${formatINR(subtotal)}</span>
+                        </div>
+
+                        <div class="flex gap-3">
+                          <button type="button" onclick="setBookingStep(4)" class="px-5 py-3.5 rounded-full bg-brand-canvas border border-brand-border font-display font-bold text-sm text-brand-ink cursor-pointer">← Back</button>
+                          <button
+                            type="button"
+                            onclick="initiateRazorpayCheckout('${exp.id}')"
+                            class="flex-1 py-3.5 px-4 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white font-display font-bold text-sm shadow-pill cursor-pointer"
+                          >
+                            Pay ${formatINR(subtotal)} via Razorpay
+                          </button>
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    <!-- STEP 6: VERIFIED BOOKING CONFIRMATION -->
+                    ${step === 6 && state.booking.confirmedBooking ? `
+                      <div class="space-y-4">
+                        <div class="p-5 rounded-2xl bg-brand-blue text-white space-y-2">
+                          <span class="inline-block px-3 py-1 rounded-full bg-brand-yellow text-brand-ink font-display font-extrabold text-[11px] uppercase">
+                            ✓ Payment Verified &amp; Confirmed
+                          </span>
+                          <h3 class="font-display font-extrabold text-xl">You're on the list!</h3>
+                          <p class="text-xs text-blue-100">Booking Reference: <strong class="font-mono text-brand-yellow">${escapeHtml(state.booking.confirmedBooking.reference)}</strong></p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-brand-canvas border border-brand-border space-y-2 text-xs">
+                          <div class="flex justify-between">
+                            <span class="text-brand-slate">Razorpay Payment ID</span>
+                            <span class="font-mono font-bold text-brand-ink">${escapeHtml(state.booking.confirmedBooking.paymentId)}</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-brand-slate">Experience</span>
+                            <span class="font-bold text-brand-ink">${escapeHtml(state.booking.confirmedBooking.eventTitle)}</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-brand-slate">Passes</span>
+                            <span class="font-semibold text-brand-ink">${escapeHtml(state.booking.confirmedBooking.ticketName)} × ${state.booking.confirmedBooking.quantity}</span>
+                          </div>
+                          <div class="flex justify-between">
+                            <span class="text-brand-slate">Total Paid</span>
+                            <span class="font-bold text-brand-blue">${formatINR(state.booking.confirmedBooking.totalPaid)}</span>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onclick="copyTextToClipboard('${escapeHtml(state.booking.confirmedBooking.reference)}', 'Booking Reference Copied')"
+                          class="w-full py-3 rounded-full bg-brand-yellow text-brand-ink font-display font-bold text-xs cursor-pointer"
+                        >
+                          Copy Booking Reference (${escapeHtml(state.booking.confirmedBooking.reference)})
+                        </button>
+                      </div>
+                    ` : ''}
+
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. PAGE 3: ABOUT eventissh
+    // -----------------------------------------------------------------------
+    function renderAboutPage() {
+      return `
+        <div class="page-enter">
+          <!-- Editorial Hero -->
+          <section class="bg-paper pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-brand-border relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-4xl space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-brand-border text-xs font-display font-bold uppercase tracking-wider text-brand-blue">
+                  <span>Our Story • Born in Gurgaon</span>
+                </div>
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-brand-ink leading-[1.08]">
+                  We don't just create events. We create <span class="text-brand-blue">experiences</span> that bring people together.
+                </h1>
+                <p class="text-brand-slate text-lg sm:text-xl leading-relaxed max-w-2xl">
+                  eventissh started with a simple observation in Gurgaon &amp; Delhi NCR: young adults are more connected digitally than ever, yet finding genuine, low-pressure spaces to explore new hobbies and meet peers offline feels surprisingly hard.
+                </p>
+              </div>
+
+              <!-- Editorial Visual Collage (i16) -->
+              <div class="mt-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                <div class="md:col-span-7 rounded-card-lg overflow-hidden border border-brand-border shadow-editorial aspect-[16/10] bg-white">
+                  <img
+                    src="${IMAGES.i16}"
+                    onerror="this.onerror=null;this.src='${getSlotFallbackUrl('i16', 'About Story Collage')}';"
+                    alt="Young creatives collaborating and laughing together"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div class="md:col-span-5 rounded-card-lg bg-brand-blue p-8 sm:p-10 text-white flex flex-col justify-between relative overflow-hidden">
+                  <div class="relative z-10 space-y-4">
+                    ${getRibbonDoodleSVG('w-16 h-10')}
+                    <span class="block text-xs font-display font-bold uppercase tracking-widest text-brand-yellow">Brand Philosophy</span>
+                    <blockquote class="font-display font-bold text-2xl sm:text-3xl leading-snug">
+                      "People don't just need more plans. They need meaningful experiences, genuine connections and opportunities to explore life beyond their everyday routines."
+                    </blockquote>
+                  </div>
+                  <p class="relative z-10 text-xs text-blue-100 pt-6 border-t border-white/15">
+                    — The eventissh Founding Team, Gurgaon
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Why eventissh Was Started & Problem Solved -->
+          <section class="py-20 bg-white border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+              <div class="p-8 sm:p-10 rounded-card bg-brand-canvas border border-brand-border space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-yellow text-brand-ink font-display font-bold text-xs uppercase">Why We Started</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-ink">Breaking the weekday-to-weekend loop.</h2>
+                <p class="text-brand-slate text-base leading-relaxed">
+                  Between college deadlines, corporate sprints on Golf Course Road, and CyberHub commutes, life between 18 and 30 can quickly shrink into a repetitive loop. When Friday arrives, the default options are loud bars or staying in. We built eventissh to offer a third space—warm, tactile, and alive with curiosity.
+                </p>
+              </div>
+
+              <div class="p-8 sm:p-10 rounded-card bg-brand-canvas border border-brand-border space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-blue text-white font-display font-bold text-xs uppercase">The Problem We Solve</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-ink">Making walking in solo feel effortless.</h2>
+                <p class="text-brand-slate text-base leading-relaxed">
+                  Most traditional events put you in a room and leave you to fend for yourself. eventissh designs shared activities—like sculpting clay, solving neighborhood clues, or playing guided card prompts—so conversation happens naturally around what you're doing together.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Vision, Mission, Purpose -->
+          <section class="py-20 bg-paper">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-display font-bold uppercase tracking-widest text-brand-blue">Our Compass</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-ink mt-2">Vision, Mission &amp; Purpose</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <div class="p-8 rounded-card bg-white border border-brand-border shadow-editorial space-y-4">
+                  <div class="w-11 h-11 rounded-2xl bg-brand-blue text-brand-yellow font-display font-extrabold flex items-center justify-center">V</div>
+                  <h3 class="font-display font-extrabold text-2xl text-brand-ink">Our Vision</h3>
+                  <p class="text-brand-slate text-sm sm:text-base leading-relaxed">
+                    To become a recognizable experience-led community brand where people discover new interests, build meaningful connections and create memorable experiences.
+                  </p>
+                </div>
+
+                <div class="p-8 rounded-card bg-white border border-brand-border shadow-editorial space-y-4">
+                  <div class="w-11 h-11 rounded-2xl bg-brand-yellow text-brand-ink font-display font-extrabold flex items-center justify-center">M</div>
+                  <h3 class="font-display font-extrabold text-2xl text-brand-ink">Our Mission</h3>
+                  <p class="text-brand-slate text-sm sm:text-base leading-relaxed">
+                    To create accessible, engaging and thoughtfully curated experiences that bring people together through creativity, exploration, social interaction and self-discovery.
+                  </p>
+                </div>
+
+                <div class="p-8 rounded-card bg-brand-ink text-white shadow-editorial space-y-4">
+                  <div class="w-11 h-11 rounded-2xl bg-brand-yellow text-brand-ink font-display font-extrabold flex items-center justify-center">P</div>
+                  <h3 class="font-display font-extrabold text-2xl text-brand-yellow">Our Purpose</h3>
+                  <p class="text-slate-200 text-lg font-display font-semibold leading-snug">
+                    Making life outside your routine more interesting.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. PAGE 4: OUR COMMUNITY (Strict Zero-Fake-Testimonials Policy)
+    // -----------------------------------------------------------------------
+    function submitCommunityStory(e) {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.memberName.value.trim();
+      const expName = form.experienceName.value.trim();
+      const quote = form.storyText.value.trim();
+      const consent = form.permissionConsent.checked;
+
+      if (!name || !quote || !consent) {
+        showToast('Permission Required', 'Please fill in your name, reflection, and check the publishing permission box.', 'warning');
+        return;
+      }
+
+      state.communityStories.unshift({
+        name,
+        experience: expName || 'eventissh Founding Circle',
+        quote,
+        date: 'Submitted just now • Verified Consent'
+      });
+      form.reset();
+      renderApp();
+      showToast('Thank You!', 'Your genuine participant reflection has been added with your permission.', 'success');
+    }
+
+    function submitCommunityCircleSignup(e) {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.circleName.value.trim();
+      const contact = form.circleContact.value.trim();
+      if (!name || !contact) return;
+      form.reset();
+      showToast('Welcome to eventissh Circle!', `Thanks ${name}! You're on our Gurgaon & Delhi NCR founding invite list.`, 'success');
+    }
+
+    function renderCommunityPage() {
+      return `
+        <div class="page-enter">
+          <!-- Community Header -->
+          <section class="bg-paper pt-12 pb-16 border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl space-y-5">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-yellow text-brand-ink font-display font-bold text-xs uppercase tracking-wider">
+                  The eventissh Circle
+                </span>
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-brand-ink leading-tight">
+                  More than attendees. We're building a <span class="text-brand-blue">community.</span>
+                </h1>
+                <p class="text-brand-slate text-lg leading-relaxed">
+                  Every workshop, trail walk, and tabletop evening is a chapter in an ongoing neighborhood circle across Gurgaon and Delhi NCR.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 1. PREVIOUS EXPERIENCES (Transparent Founding Archive Placeholders) -->
+          <section class="py-16 lg:py-20 bg-white border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <span class="text-xs font-display font-bold uppercase tracking-widest text-brand-blue">01 • Visual Archive</span>
+                  <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-ink mt-1">Previous Experiences</h2>
+                </div>
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-yellowSoft border border-amber-300/70 text-xs font-semibold text-brand-ink">
+                  Archive Launching Soon • Founding Season 2026
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Slot 1: Event Photographs Placeholder (i17) -->
+                <div class="rounded-card bg-brand-canvas border-2 border-dashed border-brand-blue/30 overflow-hidden flex flex-col justify-between">
+                  <div class="aspect-[16/9] overflow-hidden bg-white border-b border-brand-border">
+                    <img
+                      src="${IMAGES.i17}"
+                      onerror="this.onerror=null;this.src='${getSlotFallbackUrl('i17', 'Photo Gallery Slot')}';"
+                      alt="Event Photographs Archive Slot"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="p-6 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="px-3 py-1 rounded-full bg-white border border-brand-border text-[11px] font-bold text-brand-blue">PHOTO GALLERY SLOT</span>
+                      <span class="text-brand-slate text-xs">01 / 03</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brand-ink pt-1">Event Photographs</h3>
+                    <p class="text-xs text-brand-slate leading-relaxed">
+                      [Placeholder — Genuine candid photography from our Gurgaon &amp; South Delhi sessions will be uploaded here immediately after our opening experiences wrap.]
+                    </p>
+                    <div class="text-[11px] font-semibold text-brand-ink pt-2">Status: Awaiting Founding Season Kickoff</div>
+                  </div>
+                </div>
+
+                <!-- Slot 2: Event Videos / Reels Placeholder (i18) -->
+                <div class="rounded-card bg-brand-canvas border-2 border-dashed border-brand-blue/30 overflow-hidden flex flex-col justify-between">
+                  <div class="aspect-[16/9] overflow-hidden bg-white border-b border-brand-border">
+                    <img
+                      src="${IMAGES.i18}"
+                      onerror="this.onerror=null;this.src='${getSlotFallbackUrl('i18', 'Aftermovies & Reels Slot')}';"
+                      alt="Aftermovies and Reels Archive Slot"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="p-6 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="px-3 py-1 rounded-full bg-white border border-brand-border text-[11px] font-bold text-brand-blue">VIDEO &amp; REELS SLOT</span>
+                      <span class="text-brand-slate text-xs">02 / 03</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-brand-ink pt-1">Aftermovies &amp; Reels</h3>
+                    <p class="text-xs text-brand-slate leading-relaxed">
+                      [Placeholder — Short-form recap reels and table highlights captured with participant consent will live here and on @eventissh.]
+                    </p>
+                    <div class="text-[11px] font-semibold text-brand-ink pt-2">Status: Ready for Founding Season Footage</div>
+                  </div>
+                </div>
+
+                <!-- Slot 3: Event Highlights Placeholder -->
+                <div class="rounded-card bg-brand-canvas border-2 border-dashed border-brand-blue/30 p-7 flex flex-col justify-between min-h-[260px]">
+                  <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-white border border-brand-border text-[11px] font-bold text-brand-blue">HIGHLIGHTS LOG</span>
+                    <span class="text-brand-slate text-xs">03 / 03</span>
+                  </div>
+                  <div class="my-6 space-y-2">
+                    <h3 class="font-display font-bold text-lg text-brand-ink">Experience Highlights</h3>
+                    <p class="text-xs text-brand-slate leading-relaxed">
+                      [Placeholder — Post-session notes, favorite board games played, pottery pieces fired, and playlist links from completed gatherings.]
+                    </p>
+                  </div>
+                  <div class="text-[11px] font-semibold text-brand-ink">Status: Populates as sessions complete</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. COMMUNITY STORIES (Permission-First Genuine Stories) -->
+          <section class="py-16 lg:py-20 bg-paper border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+              <div class="max-w-2xl">
+                <span class="text-xs font-display font-bold uppercase tracking-widest text-brand-blue">02 • Authentic Voices</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-ink mt-1">Community Stories</h2>
+                <p class="text-brand-slate text-sm mt-2">
+                  Our authenticity promise: we never fabricate quotes or pretend past events happened before they do. Only genuine participant feedback shared with explicit permission appears here.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Stories Display or Honest Placeholder -->
+                <div class="lg:col-span-7 space-y-4">
+                  ${state.communityStories.length > 0 ? state.communityStories.map(st => `
+                    <div class="p-6 rounded-card bg-white border border-brand-border shadow-editorial space-y-3">
+                      <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-brand-yellowSoft text-brand-ink text-[11px] font-bold">${escapeHtml(st.experience)}</span>
+                        <span class="text-[11px] text-brand-blue font-semibold">${escapeHtml(st.date)}</span>
+                      </div>
+                      <p class="text-brand-ink text-base leading-relaxed italic">"${escapeHtml(st.quote)}"</p>
+                      <p class="font-display font-bold text-sm text-brand-ink">— ${escapeHtml(st.name)}</p>
+                    </div>
+                  `).join('') : `
+                    <div class="p-8 rounded-card bg-white border-2 border-dashed border-brand-border space-y-4">
+                      <span class="inline-block px-3 py-1 rounded-full bg-brand-canvas border border-brand-border text-xs font-bold text-brand-slate">
+                        [Placeholder — Verified Member Stories Coming Soon]
+                      </span>
+                      <h3 class="font-display font-bold text-xl text-brand-ink">Your story could be the first on this wall.</h3>
+                      <p class="text-brand-slate text-sm leading-relaxed">
+                        Once our Founding Season experiences take place in Gurgaon &amp; Delhi NCR, verified attendees can share their honest takeaways here with permission.
+                      </p>
+                    </div>
+                  `}
+                </div>
+
+                <!-- Right: Genuine Participant Feedback Submission Form -->
+                <form onsubmit="submitCommunityStory(event)" class="lg:col-span-5 p-6 sm:p-8 rounded-card bg-white border border-brand-border shadow-editorial space-y-4">
+                  <h3 class="font-display font-bold text-lg text-brand-ink">Attended a session? Share your story</h3>
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-ink mb-1">Your First Name *</label>
+                    <input name="memberName" type="text" required placeholder="e.g., Riya K." class="w-full px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-ink mb-1">Experience Attended</label>
+                    <input name="experienceName" type="text" placeholder="e.g., Sunday Clay & Pour-Over Club" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-ink mb-1">Your Honest Reflection *</label>
+                    <textarea name="storyText" rows="3" required placeholder="What made the experience memorable for you?" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue"></textarea>
+                  </div>
+                  <label class="flex items-start gap-2.5 text-xs text-brand-slate cursor-pointer">
+                    <input name="permissionConsent" type="checkbox" required class="mt-0.5 rounded border-brand-border text-brand-blue" />
+                    <span>I confirm this is my genuine experience and grant eventissh permission to feature it on the community page.</span>
+                  </label>
+                  <button type="submit" class="w-full py-3 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white font-display font-bold text-sm transition-colors cursor-pointer">
+                    Submit With Permission
+                  </button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. BEHIND THE SCENES (i19, i20, i21) -->
+          <section class="py-16 lg:py-20 bg-white border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+              <div>
+                <span class="text-xs font-display font-bold uppercase tracking-widest text-brand-blue">03 • The Craft</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-ink mt-1">Behind The Scenes</h2>
+                <p class="text-brand-slate text-sm mt-2 max-w-xl">A look at how our Gurgaon studio team prepares every gathering before the first guest arrives.</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="rounded-card overflow-hidden border border-brand-border bg-brand-canvas">
+                  <div class="aspect-[16/10] overflow-hidden">
+                    <img src="${IMAGES.i19}" onerror="this.onerror=null;this.src='${getSlotFallbackUrl('i19', 'Scouting NCR Spaces')}';" alt="Scouting sunlit cafes in Gurgaon" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="p-6">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-blue">Event Preparation</span>
+                    <h3 class="font-display font-bold text-lg text-brand-ink mt-1">Scouting Sunlit NCR Spaces</h3>
+                    <p class="text-xs text-brand-slate mt-2 leading-relaxed">We test lighting, acoustics, and coffee quality at independent Gurgaon cafés and South Delhi studios so every room feels warm and conversational.</p>
+                  </div>
+                </div>
+
+                <div class="rounded-card overflow-hidden border border-brand-border bg-brand-canvas">
+                  <div class="aspect-[16/10] overflow-hidden">
+                    <img src="${IMAGES.i20}" onerror="this.onerror=null;this.src='${getSlotFallbackUrl('i20', 'Designing Tactile Kits')}';" alt="Designing tactile kits and prompts" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="p-6">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-blue">Creative Process</span>
+                    <h3 class="font-display font-bold text-lg text-brand-ink mt-1">Designing Prompts &amp; Tactile Kits</h3>
+                    <p class="text-xs text-brand-slate mt-2 leading-relaxed">From hand-stamping butter-yellow envelopes to play-testing board games and conversation decks, every detail is prototyped in-house.</p>
+                  </div>
+                </div>
+
+                <div class="rounded-card overflow-hidden border border-brand-border bg-brand-canvas">
+                  <div class="aspect-[16/10] overflow-hidden">
+                    <img src="${IMAGES.i21}" onerror="this.onerror=null;this.src='${getSlotFallbackUrl('i21', 'Table Hosting & Flow')}';" alt="Host walkthroughs" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="p-6">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-blue">Organizing Moments</span>
+                    <h3 class="font-display font-bold text-lg text-brand-ink mt-1">Table Hosting &amp; Flow</h3>
+                    <p class="text-xs text-brand-slate mt-2 leading-relaxed">Our table hosts greet every solo arrival at the door, introduce small groups seamlessly, and keep the pace relaxed.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. JOIN THE COMMUNITY (Instagram, YouTube, Community Circle CTA) -->
+          <section class="py-16 lg:py-20 bg-paper">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="rounded-card-lg bg-brand-ink text-white p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-brand-yellow text-brand-ink font-display font-bold text-xs uppercase tracking-wider">
+                    04 • Join The Community
+                  </span>
+                  <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">
+                    Stay in the loop for secret drops &amp; weekend circles.
+                  </h2>
+                  <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Follow our visual journal on Instagram and YouTube, or drop your contact to get early-access invites to small-group Gurgaon &amp; Delhi NCR experiences.
+                  </p>
+
+                  <!-- Social Channel Cards -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <a href="https://www.instagram.com/eventissh?dmpr=MXVkZXhrYWNpNGE2MA%3D%3D" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-colors flex items-center gap-3.5">
+                      <div class="w-10 h-10 rounded-xl bg-brand-yellow text-brand-ink flex items-center justify-center font-bold shrink-0">IG</div>
+                      <div>
+                        <p class="font-display font-bold text-sm text-white">@eventissh</p>
+                        <p class="text-xs text-slate-300">Reels, drops &amp; stories →</p>
+                      </div>
+                    </a>
+                    <a href="https://www.youtube.com/channel/UCdz8aEQe0_qepgvS_-ZSg8Q" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-colors flex items-center gap-3.5">
+                      <div class="w-10 h-10 rounded-xl bg-brand-blue text-brand-yellow flex items-center justify-center font-bold shrink-0">YT</div>
+                      <div>
+                        <p class="font-display font-bold text-sm text-white">eventissh YouTube</p>
+                        <p class="text-xs text-slate-300">Mini-docs &amp; recaps →</p>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Community Invite Form -->
+                <form onsubmit="submitCommunityCircleSignup(event)" class="lg:col-span-6 bg-white text-brand-ink p-6 sm:p-8 rounded-card space-y-4">
+                  <h3 class="font-display font-extrabold text-xl">Join the eventissh NCR Circle</h3>
+                  <p class="text-xs text-brand-slate">Get first dibs when new 16–24 seat experiences open in Gurgaon &amp; South Delhi.</p>
+                  <div>
+                    <label class="block text-xs font-semibold mb-1">Your Name *</label>
+                    <input name="circleName" type="text" required placeholder="Kabir Verma" class="w-full px-4 py-3 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold mb-1">Email or WhatsApp Number *</label>
+                    <input name="circleContact" type="text" required placeholder="kabir@email.com or +91 98XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                  </div>
+                  <button type="submit" class="w-full py-3.5 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white font-display font-bold text-sm shadow-pill transition-colors cursor-pointer">
+                    Join Our Community →
+                  </button>
+                </form>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. PAGE 5: COLLABORATE WITH US
+    // -----------------------------------------------------------------------
+    function submitCollaborationForm(e) {
+      e.preventDefault();
+      const form = e.target;
+      const org = form.orgName.value.trim();
+      if (!org) return;
+      form.reset();
+      showToast('Partnership Inquiry Sent!', `Thank you, ${org}. Our Gurgaon partnerships team will connect within 24–48 hours.`, 'success');
+    }
+
+    function renderCollaboratePage() {
+      const partners = ['Brands', 'Cafés', 'Studios', 'Creators', 'Startups', 'Lifestyle Businesses', 'Corporate Organizations'];
+      const opportunities = [
+        {
+          title: 'Event Sponsorships',
+          desc: 'Co-present flagship weekend experiences with organic brand integration, custom welcome kits, and curated young-adult reach.'
+        },
+        {
+          title: 'Brand Activations',
+          desc: 'Transform product launches into tactile, memorable offline moments rather than passive banner ads.'
+        },
+        {
+          title: 'Product Experiences',
+          desc: 'Put your coffee, skincare, tabletop game, or lifestyle gear directly into the hands of curious 18–30s in an authentic setting.'
+        },
+        {
+          title: 'Community Partnerships',
+          desc: 'Team up with local running clubs, book circles, artists, and creators for cross-community jams.'
+        },
+        {
+          title: 'Experiential Marketing',
+          desc: 'Bespoke storytelling trails, pop-up creative labs, and high-engagement offline campaigns across Delhi NCR.'
+        },
+        {
+          title: 'Venue Partnerships',
+          desc: 'Turn off-peak café mornings, studio terraces, or boutique spaces in Gurgaon & Delhi into vibrant community hubs.'
+        }
+      ];
+
+      return `
+        <div class="page-enter">
+          <!-- Hero (with i22 Showcase) -->
+          <section class="bg-paper pt-12 pb-16 border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                  <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-blue/10 text-brand-blue font-display font-bold text-xs uppercase tracking-wider">
+                    Partnerships &amp; Co-Creation
+                  </span>
+                  <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-brand-ink leading-tight">
+                    Let's create <span class="text-brand-blue">something together.</span>
+                  </h1>
+                  <p class="text-brand-slate text-lg leading-relaxed">
+                    We partner with spaces, creators, and forward-thinking brands across Gurgaon &amp; Delhi NCR to design meaningful offline experiences that people genuinely talk about.
+                  </p>
+                </div>
+                <div class="lg:col-span-5">
+                  <div class="rounded-card-lg overflow-hidden border-2 border-white shadow-editorial aspect-[16/10] bg-white">
+                    <img
+                      src="${IMAGES.i22}"
+                      onerror="this.onerror=null;this.src='${getSlotFallbackUrl('i22', 'Brand & Venue Collaborations')}';"
+                      alt="eventissh Brand and Venue Collaborations"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Who We Collaborate With Pills -->
+              <div class="pt-2">
+                <p class="text-xs font-display font-bold uppercase tracking-wider text-brand-slate mb-3">Who We Partner With</p>
+                <div class="flex flex-wrap gap-2.5">
+                  ${partners.map(p => `
+                    <span class="px-4 py-2 rounded-full bg-white border border-brand-border font-display font-bold text-xs text-brand-ink shadow-2xs">
+                      ${p}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Collaboration Opportunities Grid -->
+          <section class="py-16 lg:py-20 bg-white border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="mb-12">
+                <span class="text-xs font-display font-bold uppercase tracking-widest text-brand-blue">Ways To Partner</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-ink mt-1">Collaboration Opportunities</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${opportunities.map((op, i) => `
+                  <div class="p-7 rounded-card bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-all space-y-3">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl ${i % 2 === 0 ? 'bg-brand-blue text-brand-yellow' : 'bg-brand-yellow text-brand-ink'} font-display font-extrabold text-xs">
+                      0${i + 1}
+                    </span>
+                    <h3 class="font-display font-bold text-xl text-brand-ink">${op.title}</h3>
+                    <p class="text-brand-slate text-sm leading-relaxed">${op.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Partnership Inquiry Form -->
+          <section class="py-16 lg:py-20 bg-paper">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="bg-white rounded-card-lg border border-brand-border shadow-editorial p-7 sm:p-10 space-y-6">
+                <div class="space-y-2">
+                  <span class="text-xs font-display font-bold uppercase tracking-wider text-brand-blue">Start a Conversation</span>
+                  <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-ink">Pitch a Collaboration</h2>
+                  <p class="text-brand-slate text-sm">Tell us about your space, brand, or idea—we respond to every inquiry personally.</p>
+                </div>
+
+                <form onsubmit="submitCollaborationForm(event)" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-semibold text-brand-ink mb-1">Your Name *</label>
+                      <input name="contactPerson" type="text" required placeholder="Ananya Mehta" class="w-full px-4 py-3 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-brand-ink mb-1">Brand / Café / Organization Name *</label>
+                      <input name="orgName" type="text" required placeholder="e.g., Third Wave / Studio Clay" class="w-full px-4 py-3 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-semibold text-brand-ink mb-1">Partner Category</label>
+                      <select name="partnerType" class="w-full px-4 py-3 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue">
+                        <option>Café / Restaurant / Venue</option>
+                        <option>Lifestyle Brand / Startup</option>
+                        <option>Creative Studio / Artist / Creator</option>
+                        <option>Corporate Organization</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-brand-ink mb-1">Collaboration Format</label>
+                      <select name="collabFormat" class="w-full px-4 py-3 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue">
+                        <option>Venue Partnership</option>
+                        <option>Event Sponsorship</option>
+                        <option>Brand Activation / Product Experience</option>
+                        <option>Community Partnership</option>
+                        <option>Experiential Marketing</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-ink mb-1">Work Email or Phone *</label>
+                    <input name="workContact" type="text" required placeholder="partnerships@yourbrand.com / +91..." class="w-full px-4 py-3 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-ink mb-1">Tell us what you have in mind *</label>
+                    <textarea name="idea" rows="4" required placeholder="Share your location in Gurgaon/Delhi NCR, timeline, or collaboration concept..." class="w-full px-4 py-3 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue"></textarea>
+                  </div>
+
+                  <button type="submit" class="w-full py-4 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white font-display font-bold text-sm shadow-pill transition-colors cursor-pointer">
+                    Send Partnership Inquiry →
+                  </button>
+                </form>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. PAGE 6: CONTACT & FAQS
+    // -----------------------------------------------------------------------
+    function toggleFaq(index) {
+      state.faqOpenIndex = state.faqOpenIndex === index ? -1 : index;
+      renderApp();
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Message Received!', 'Thanks for reaching out to eventissh Gurgaon. We will reply shortly.', 'success');
+    }
+
+    function renderContactPage() {
+      const faqs = [
+        {
+          q: 'Can I attend an eventissh experience solo?',
+          a: 'Absolutely—around 65–70% of our guests come solo! Every eventissh experience is hosted with warm icebreakers and structured activities so you never feel awkward walking in alone.'
+        },
+        {
+          q: 'Who are eventissh experiences designed for?',
+          a: 'Our experiences are thoughtfully curated for young adults aged 18–30 across Gurgaon and Delhi NCR—including college students, young professionals, creators, and newcomers to the city.'
+        },
+        {
+          q: 'How do ticket confirmations work?',
+          a: 'Once you complete payment through our verified Razorpay checkout, you immediately receive a unique booking reference ID (EVT-NCR-XXXXXX) along with venue check-in details.'
+        },
+        {
+          q: 'Where in Gurgaon & Delhi NCR do you host?',
+          a: 'We partner with handpicked cafés, design studios, and outdoor trails across DLF Phase 4 / Galleria Market, CyberHub, Golf Course Road, Chattarpur (Dhan Mill), and Hauz Khas.'
+        }
+      ];
+
+      return `
+        <div class="page-enter bg-paper py-12 lg:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+            <div class="max-w-2xl space-y-4">
+              <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-yellow text-brand-ink font-display font-bold text-xs uppercase tracking-wider">
+                Say Hello
+              </span>
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-brand-ink">
+                Got a question, venue tip, or wild idea?
+              </h1>
+              <p class="text-brand-slate text-base sm:text-lg">
+                Reach out to our Gurgaon basecamp—we love hearing from curious humans across Delhi NCR.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <!-- Left: HQ Info, Direct Social/Email Cards & FAQs -->
+              <div class="lg:col-span-6 space-y-8">
+                <div class="p-7 rounded-card bg-white border border-brand-border shadow-editorial space-y-5">
+                  <div class="flex items-center justify-between">
+                    <h2 class="font-display font-bold text-xl text-brand-ink">Direct Channels &amp; Basecamp</h2>
+                    <span class="px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue font-display font-bold text-[11px] uppercase tracking-wider">Gurgaon, NCR</span>
+                  </div>
+
+                  <p class="text-xs sm:text-sm text-brand-slate leading-relaxed">
+                    <strong class="text-brand-ink">Basecamp:</strong> Galleria / Golf Course Road Area, Gurugram, Haryana 122009
+                  </p>
+
+                  <!-- Clickable Official Contact & Social Cards -->
+                  <div class="space-y-3">
+                    <!-- Official Email Card -->
+                    <div class="p-4 rounded-2xl bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-colors flex items-center justify-between gap-3">
+                      <a href="mailto:weare.eventissh@gmail.com" class="flex items-center gap-3.5 min-w-0 group">
+                        <div class="w-10 h-10 rounded-xl bg-brand-blue text-brand-yellow flex items-center justify-center shrink-0">
+                          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                          </svg>
+                        </div>
+                        <div class="min-w-0">
+                          <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-slate">Official Email</span>
+                          <span class="font-display font-bold text-sm text-brand-ink group-hover:text-brand-blue transition-colors truncate block">weare.eventissh@gmail.com</span>
+                        </div>
+                      </a>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onclick="copyTextToClipboard('weare.eventissh@gmail.com', 'Email Address Copied')"
+                          class="px-3 py-1.5 rounded-full bg-white hover:bg-brand-yellow border border-brand-border text-xs font-display font-bold text-brand-ink transition-colors cursor-pointer"
+                          title="Copy email address"
+                        >
+                          Copy
+                        </button>
+                        <a
+                          href="mailto:weare.eventissh@gmail.com"
+                          class="px-3.5 py-1.5 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white text-xs font-display font-bold transition-colors"
+                        >
+                          Email →
+                        </a>
+                      </div>
+                    </div>
+
+                    <!-- Official Instagram Card -->
+                    <div class="p-4 rounded-2xl bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-colors flex items-center justify-between gap-3">
+                      <a href="https://www.instagram.com/eventissh?dmpr=MXVkZXhrYWNpNGE2MA%3D%3D" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0 group">
+                        <div class="w-10 h-10 rounded-xl bg-brand-yellow text-brand-ink border border-amber-300/60 flex items-center justify-center shrink-0">
+                          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                          <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-slate">Instagram</span>
+                          <span class="font-display font-bold text-sm text-brand-ink group-hover:text-brand-blue transition-colors truncate block">@eventissh</span>
+                        </div>
+                      </a>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onclick="copyTextToClipboard('@eventissh', 'Instagram Handle Copied')"
+                          class="px-3 py-1.5 rounded-full bg-white hover:bg-brand-yellow border border-brand-border text-xs font-display font-bold text-brand-ink transition-colors cursor-pointer"
+                          title="Copy Instagram handle"
+                        >
+                          Copy
+                        </button>
+                        <a
+                          href="https://www.instagram.com/eventissh?dmpr=MXVkZXhrYWNpNGE2MA%3D%3D"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="px-3.5 py-1.5 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white text-xs font-display font-bold transition-colors"
+                        >
+                          Follow ↗
+                        </a>
+                      </div>
+                    </div>
+
+                    <!-- Official YouTube Channel Card -->
+                    <div class="p-4 rounded-2xl bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-colors flex items-center justify-between gap-3">
+                      <a href="https://www.youtube.com/channel/UCdz8aEQe0_qepgvS_-ZSg8Q" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0 group">
+                        <div class="w-10 h-10 rounded-xl bg-brand-ink text-brand-yellow flex items-center justify-center shrink-0">
+                          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                          <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-slate">YouTube Channel</span>
+                          <span class="font-display font-bold text-sm text-brand-ink group-hover:text-brand-blue transition-colors truncate block">eventissh Official</span>
+                        </div>
+                      </a>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onclick="copyTextToClipboard('https://www.youtube.com/channel/UCdz8aEQe0_qepgvS_-ZSg8Q', 'YouTube Link Copied')"
+                          class="px-3 py-1.5 rounded-full bg-white hover:bg-brand-yellow border border-brand-border text-xs font-display font-bold text-brand-ink transition-colors cursor-pointer"
+                          title="Copy YouTube channel URL"
+                        >
+                          Copy
+                        </button>
+                        <a
+                          href="https://www.youtube.com/channel/UCdz8aEQe0_qepgvS_-ZSg8Q"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="px-3.5 py-1.5 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white text-xs font-display font-bold transition-colors"
+                        >
+                          Watch ↗
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="space-y-3">
+                  <h3 class="font-display font-extrabold text-xl text-brand-ink">Frequently Asked Questions</h3>
+                  ${faqs.map((item, idx) => {
+                    const isOpen = state.faqOpenIndex === idx;
+                    return `
+                      <div class="rounded-2xl bg-white border border-brand-border overflow-hidden">
+                        <button onclick="toggleFaq(${idx})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm text-brand-ink cursor-pointer">
+                          <span>${escapeHtml(item.q)}</span>
+                          <span class="text-brand-blue text-lg">${isOpen ? '−' : '+'}</span>
+                        </button>
+                        ${isOpen ? `
+                          <div class="px-5 pb-4 text-xs sm:text-sm text-brand-slate leading-relaxed border-t border-brand-border/60 pt-3">
+                            ${escapeHtml(item.a)}
+                          </div>
+                        ` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Right: Direct Contact Form -->
+              <div class="lg:col-span-6 bg-white rounded-card-lg border border-brand-border shadow-editorial p-7 sm:p-10">
+                <h2 class="font-display font-extrabold text-2xl text-brand-ink mb-2">Send Us a Note</h2>
+                <p class="text-xs text-brand-slate mb-6">Whether it's about an upcoming booking or a suggestion for our next Gurgaon gathering.</p>
+
+                <form onsubmit="submitContactForm(event)" class="space-y-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-ink mb-1">Full Name *</label>
+                    <input type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-ink mb-1">Email Address *</label>
+                    <input type="email" required placeholder="you@domain.com" class="w-full px-4 py-3 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-ink mb-1">Topic</label>
+                    <select class="w-full px-4 py-3 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue">
+                      <option>General Question</option>
+                      <option>Booking &amp; Tickets Support</option>
+                      <option>Suggest an Experience Idea</option>
+                      <option>Press / Media</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-ink mb-1">Message *</label>
+                    <textarea rows="4" required placeholder="How can we help?" class="w-full px-4 py-3 rounded-xl bg-brand-canvas border border-brand-border text-sm focus:outline-none focus:border-brand-blue"></textarea>
+                  </div>
+                  <button type="submit" class="w-full py-4 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white font-display font-bold text-sm shadow-pill transition-colors cursor-pointer">
+                    Send Message →
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 13. MAIN RENDER CONTROLLER & INITIALIZATION
+    // -----------------------------------------------------------------------
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      switch (state.currentPage) {
+        case 'home':
+          root.innerHTML = renderHomePage();
+          break;
+        case 'explore':
+          root.innerHTML = renderExplorePage();
+          break;
+        case 'event-detail':
+          root.innerHTML = renderEventDetailPage();
+          break;
+        case 'about':
+          root.innerHTML = renderAboutPage();
+          break;
+        case 'community':
+          root.innerHTML = renderCommunityPage();
+          break;
+        case 'collaborate':
+          root.innerHTML = renderCollaboratePage();
+          break;
+        case 'contact':
+          root.innerHTML = renderContactPage();
+          break;
+        default:
+          root.innerHTML = renderHomePage();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateActiveNavLinks();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
